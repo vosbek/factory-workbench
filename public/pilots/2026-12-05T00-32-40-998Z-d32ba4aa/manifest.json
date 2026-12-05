@@ -1,0 +1,256 @@
+{
+  "sessionId": "2026-12-05T00-32-40-998Z-d32ba4aa",
+  "chainHead": "e0bef81a1e5beef0b9582c749e924fdfc3fe63746a2fd2d834d751ad9dc1c8ba",
+  "artifacts": [
+    {
+      "path": "commands/01.json",
+      "sha256": "bc4e2fec2fb541b2985f9cb1fa403adf4adbc3d5ee37cb2d1a85bd38533c4f5e",
+      "bytes": 184
+    },
+    {
+      "path": "commands/02.json",
+      "sha256": "92aedb392bc77c2034031d20a0d356c98a4379821910c00722a0db2799bc0afc",
+      "bytes": 146
+    },
+    {
+      "path": "commands/03.json",
+      "sha256": "20b65232f8e7d9682fe942558628ab07339ba9b228b6ca5291c37835bc36a0bc",
+      "bytes": 1032
+    },
+    {
+      "path": "commands/04.json",
+      "sha256": "95aa24bafff0699da5a41aaab8dca28fbbb1f188398a7e3db1dec5c3a4dab343",
+      "bytes": 1578
+    },
+    {
+      "path": "commands/05.json",
+      "sha256": "c3773ccf3f9380ecce98f5014a23ca53c0e6910a56729830ff4288c62464e0d9",
+      "bytes": 4362
+    },
+    {
+      "path": "commands/06.json",
+      "sha256": "fa6720cbdd3a680c14a6af0bc2b935ee0764e38116c4300ac1ae069c086b84ad",
+      "bytes": 1298
+    },
+    {
+      "path": "source-license.txt",
+      "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
+      "bytes": 1104
+    },
+    {
+      "path": "source/index.js",
+      "sha256": "a577c500f65ed167cea489dd39c149c36880f959fc6ca24e4e1cc545cb7a53e1",
+      "bytes": 705
+    },
+    {
+      "path": "source/readme.md",
+      "sha256": "6c0057ca6bc7cc39a2ba857e114929168ce65daaa5ddb2242b40bc4de6dc573a",
+      "bytes": 4003
+    },
+    {
+      "path": "source/package.json",
+      "sha256": "a5e616b9883177fb47c1fca22b6a4ab42be1c3ed6ffae8595a5c7d88630eeec2",
+      "bytes": 1192
+    },
+    {
+      "path": "source/factory-acceptance.mjs",
+      "sha256": "f8d87b85db2d20a75b6a601a8e5d1e3980f924f34e587fc724a85de6472f726a",
+      "bytes": 2208
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "89b36dedc6a71071be50093f3ac42e5de81f62e2e49124e7c3e9139643d38416",
+      "bytes": 2099
+    },
+    {
+      "path": "factory.yaml",
+      "sha256": "7abb5c9047e52db7fc225958ef2df44480517bb7fd62d21b78f093fafc0cca21",
+      "bytes": 1656
+    },
+    {
+      "path": "runs/clean/attempt-1/intent.json",
+      "sha256": "18541b4d096fcd9c1d540417c574e7d403b99ac4aeb2a09b33906f13e43a426e",
+      "bytes": 367
+    },
+    {
+      "path": "runs/clean/attempt-1/impact.json",
+      "sha256": "97008eef2eb108b02a98d68e46685bade0a488e8cf74ef6bbd0179f66d4a4bd2",
+      "bytes": 320
+    },
+    {
+      "path": "runs/clean/attempt-1/source.js",
+      "sha256": "a577c500f65ed167cea489dd39c149c36880f959fc6ca24e4e1cc545cb7a53e1",
+      "bytes": 705
+    },
+    {
+      "path": "commands/07.json",
+      "sha256": "3e128f2aa97ecb8de1413da49563deb884a4134e99f7acc5fd6623ee53e56b31",
+      "bytes": 275
+    },
+    {
+      "path": "commands/08.json",
+      "sha256": "bba59f0ee70df5d194ec5118983a545bacaf9c5f93f7916d1206e3e1a625d61e",
+      "bytes": 1922
+    },
+    {
+      "path": "runs/clean/attempt-1/run.json",
+      "sha256": "37df99b0a967b8977cfa2dd6b9853f23f5fdd2b3ceb0fba6b61a242e39673f17",
+      "bytes": 3975
+    },
+    {
+      "path": "runs/clean/attempt-1/evaluation.json",
+      "sha256": "ed8cb145bd6d11f5d538c7fd0b6e288258d120566f18440f69d95824bc17d406",
+      "bytes": 3560
+    },
+    {
+      "path": "runs/repair/attempt-1/intent.json",
+      "sha256": "7e1f2446799108eed03c7aad2e19c8dd1de7e6409e99a52270fa08a209b0c99c",
+      "bytes": 391
+    },
+    {
+      "path": "runs/repair/attempt-1/impact.json",
+      "sha256": "2da87589cb57da96588ec6344b344883485f1166e335d3e63ff375ac71a5201c",
+      "bytes": 340
+    },
+    {
+      "path": "runs/repair/attempt-1/source.js",
+      "sha256": "d3446c531772fb749f70f60975fbf70e4fa5a65b2fc2db49e9d568f48cfb582f",
+      "bytes": 703
+    },
+    {
+      "path": "commands/09.json",
+      "sha256": "5c10f0c85fef0574bd21404f68b18f9e7507c82eaa12586f1b65820a352eb57a",
+      "bytes": 276
+    },
+    {
+      "path": "commands/10.json",
+      "sha256": "6520e5c46dc91ee1e45c6642676b754fa7e566728394e722917f13342b9612f2",
+      "bytes": 2359
+    },
+    {
+      "path": "runs/repair/attempt-1/run.json",
+      "sha256": "76867b4bac6100183bb38afe07e153070b73697c312027597007dd14170ebaae",
+      "bytes": 4004
+    },
+    {
+      "path": "runs/repair/attempt-1/evaluation.json",
+      "sha256": "35e3dc9d1b79d1001634970544519330d5c962d3a01e3cef92e5c21e5150ac53",
+      "bytes": 3545
+    },
+    {
+      "path": "runs/repair/attempt-2/intent.json",
+      "sha256": "7e1f2446799108eed03c7aad2e19c8dd1de7e6409e99a52270fa08a209b0c99c",
+      "bytes": 391
+    },
+    {
+      "path": "runs/repair/attempt-2/impact.json",
+      "sha256": "2da87589cb57da96588ec6344b344883485f1166e335d3e63ff375ac71a5201c",
+      "bytes": 340
+    },
+    {
+      "path": "runs/repair/attempt-2/source.js",
+      "sha256": "a577c500f65ed167cea489dd39c149c36880f959fc6ca24e4e1cc545cb7a53e1",
+      "bytes": 705
+    },
+    {
+      "path": "commands/11.json",
+      "sha256": "0a2ca0180d5861d4f04ed32760fb28aba0f6eb234d9d2908157d4d3ba94ce506",
+      "bytes": 276
+    },
+    {
+      "path": "commands/12.json",
+      "sha256": "6158587bdc1ac0eb1cc82ad6a7e6cbe90ca1514228020de57ad8ee3e125b6138",
+      "bytes": 1924
+    },
+    {
+      "path": "runs/repair/attempt-2/run.json",
+      "sha256": "734aa0df9694a4c842ad9c2ac25634e6a5eb7ee07dcbdbeb41fdea915c3a94d9",
+      "bytes": 4004
+    },
+    {
+      "path": "runs/repair/attempt-2/evaluation.json",
+      "sha256": "7a6ab55452fb6cce51ffbdeb8ac1eb16387b68c1562d48023a70cbbee0ed6d84",
+      "bytes": 3567
+    },
+    {
+      "path": "runs/fence/attempt-1/intent.json",
+      "sha256": "f076e88f9f2aca39e3f681f56013606168e4884442d545a06faf3ba2efaa6882",
+      "bytes": 367
+    },
+    {
+      "path": "runs/fence/attempt-1/impact.json",
+      "sha256": "80cda5f23cca6b8bf28c4067740d8811b85b07a283e729c16eeb6bed38daeee1",
+      "bytes": 305
+    },
+    {
+      "path": "runs/fence/attempt-1/run.json",
+      "sha256": "78b5cb1cd912d7d8e71fca84c60e48dffb14e5528a4f64cefb421bf13f6b3cfc",
+      "bytes": 1593
+    },
+    {
+      "path": "runs/fence/attempt-1/evaluation.json",
+      "sha256": "1957e2cc1f40d943a2a8c8f779c282b1d33f52b3051e79e38cc08fc4a26a0763",
+      "bytes": 3353
+    },
+    {
+      "path": "gardener.json",
+      "sha256": "842e1f3819f11567d8842ff844553ca5f61df8de8ceac68dfd5dba0bf878af5c",
+      "bytes": 445
+    },
+    {
+      "path": "chart-input.json",
+      "sha256": "ce225946184681d16211bfb8cbe270187ae2808bc908299806516d7c8bd3e074",
+      "bytes": 129551
+    },
+    {
+      "path": "commands/13.json",
+      "sha256": "f2f519eaa7d36a8e5a161f8d12158aee63dd283ea77f52a25f04b2fc824be0c1",
+      "bytes": 808
+    },
+    {
+      "path": "checks.png",
+      "sha256": "9d6fa6e47aeebf34eff48dadf0b4161ada591a6cc14682f545f4dfc3f2b46150",
+      "bytes": 30634
+    },
+    {
+      "path": "checks.svg",
+      "sha256": "be901fe64d47c70e89acfc597c361775b3adfa67b0fd4a11e269266854687d70",
+      "bytes": 11338
+    },
+    {
+      "path": "infographic.png",
+      "sha256": "6c5f88c3abc71f2ab66f8a28302bf6e3eaf0b8d44ba61be30551d919606b212b",
+      "bytes": 143257
+    },
+    {
+      "path": "infographic.svg",
+      "sha256": "86194d3851f67123bc2f8f6e9d6a7817294a2cc2309411b5a8acd1b9419ca0f7",
+      "bytes": 22124
+    },
+    {
+      "path": "stage-time.png",
+      "sha256": "d8d9ad0b4f8d103ba037a32df4cf1425f3dea11d574e3af121bd76920a75fc31",
+      "bytes": 45132
+    },
+    {
+      "path": "stage-time.svg",
+      "sha256": "337466e5b5dd84a3af16026fe25c056db80f4f7aa3880b80f583feafc56f0745",
+      "bytes": 83400
+    },
+    {
+      "path": "events.jsonl",
+      "sha256": "447d70b885551925b516cbbe609b6c9afbff008652b229ff28a05c4a3b0909b7",
+      "bytes": 80492
+    },
+    {
+      "path": "events.csv",
+      "sha256": "52befd07cd82db2c50ec8be24ea39bd199dfdc8f8de4689f5c57ade87353c190",
+      "bytes": 65818
+    }
+  ],
+  "derivedExportsExcluded": [
+    "report.json",
+    "index.html",
+    "manifest.json"
+  ]
+}

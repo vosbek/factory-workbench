@@ -1,0 +1,11 @@
+{
+  "status": "proposal-only",
+  "basis": "One deliberately injected fault, not evidence of a naturally recurring production defect.",
+  "proposal": "Retain negative truthiness and bounded property tests for this class-composition contract.",
+  "evidence": [
+    "runs/repair/attempt-1/evaluation.json",
+    "runs/repair/attempt-2/evaluation.json"
+  ],
+  "policyChangesApplied": false,
+  "requires": "Repository owner review before adoption."
+}

@@ -1,0 +1,206 @@
+.readable-fields {
+  display: grid;
+  grid-template-columns: minmax(100px, 160px) minmax(0, 1fr);
+  gap: 10px 18px;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.readable-fields dt {
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+.readable-fields dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.readable-fields dd:has(> div),
+.readable-fields dd:has(> dl),
+.readable-fields dd:has(> ul) {
+  white-space: normal;
+}
+.readable-fields .readable-fields {
+  grid-template-columns: minmax(90px, 130px) minmax(0, 1fr);
+  margin: 0;
+}
+.readable-list {
+  padding-left: 18px;
+  margin: 0;
+}
+.readable-list li {
+  margin-bottom: 7px;
+}
+.readable-empty {
+  color: var(--fg-muted);
+  font-style: italic;
+}
+.readable-table {
+  font-size: 12px;
+}
+.readable-table td {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.readable-table small {
+  display: block;
+  margin-top: 6px;
+  color: var(--fg-muted);
+  font-size: 11px;
+}
+.readable-status.pass {
+  color: var(--success);
+}
+.readable-status.fail {
+  color: var(--danger);
+  font-weight: 600;
+}
+.readable-status.blocked {
+  color: var(--warning);
+}
+.readable-status.waiting {
+  color: var(--fg-muted);
+}
+.readable-stage h4 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+}
+.readable-evaluation h3,
+.readable-run h3,
+.readable-command h3 {
+  font-size: 14px;
+  margin: 20px 0 12px;
+}
+.raw-data {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 18px;
+}
+.raw-data > summary {
+  color: var(--fg-muted);
+  font-size: 11px;
+}
+.raw-data > pre {
+  max-height: 350px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.event-details {
+  padding: 8px 0;
+}
+.event-details > .readable-fields {
+  grid-template-columns: 110px minmax(0, 1fr);
+  font-size: 12px;
+}
+.event-inspector .readable-fields {
+  grid-template-columns: 95px minmax(0, 1fr);
+  font-size: 12px;
+  gap: 8px 12px;
+}
+.event-inspector .readable-fields .readable-fields {
+  display: block;
+}
+.event-inspector .readable-fields .readable-fields dd {
+  margin: 3px 0 10px;
+}
+.event-inspector .readable-table {
+  min-width: 400px;
+}
+.event-inspector .readable-table th,
+.event-inspector .readable-table td {
+  padding: 8px;
+}
+.action-table .readable-fields {
+  display: block;
+}
+.action-table .readable-fields > dt {
+  font-weight: 600;
+  margin-top: 10px;
+}
+.action-table .readable-fields > dd {
+  margin-top: 3px;
+}
+.action-table .readable-table th:first-child {
+  width: auto;
+}
+.artifact-view {
+  background: var(--surface);
+}
+.artifact-view main {
+  margin: 0 auto;
+  padding: 36px 32px 60px;
+  max-width: 1120px;
+}
+.artifact-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+.artifact-bar span {
+  color: var(--fg-muted);
+}
+.artifact-view h1 {
+  margin: 8px 0 12px;
+  font-family: var(--font-ui);
+  font-size: 26px;
+}
+.artifact-location {
+  color: var(--fg-muted);
+}
+.readable-document {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 24px;
+}
+.artifact-view .developer-download {
+  margin-top: 32px;
+}
+.artifact-view pre {
+  max-height: 500px;
+  overflow: auto;
+}
+.artifact-view code {
+  overflow-wrap: anywhere;
+}
+.integrity-details .readable-fields {
+  font-size: 11px;
+}
+@media (max-width: 650px) {
+  .artifact-view main {
+    padding: 24px 16px;
+  }
+  .artifact-bar {
+    padding: 14px 16px;
+  }
+  .artifact-bar span {
+    display: none;
+  }
+  .readable-fields {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 8px 10px;
+    font-size: 12px;
+  }
+  .readable-fields .readable-fields {
+    display: block;
+  }
+  .readable-fields .readable-fields dd {
+    margin-bottom: 12px;
+  }
+  .readable-table {
+    min-width: 580px;
+  }
+  .event-details > .readable-fields {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+  .artifact-view .readable-table {
+    min-width: 650px;
+  }
+}

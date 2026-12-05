@@ -1,0 +1,11 @@
+{
+  "executable": "git",
+  "args": [
+    "rev-parse",
+    "HEAD"
+  ],
+  "exitCode": 0,
+  "durationMs": 48.2,
+  "stdout": "925494cf31bcd97d3337aacd34e659e80cae7fe2\n",
+  "stderr": ""
+}

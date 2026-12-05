@@ -1,0 +1,43 @@
+version: 1
+status: proposed
+mode: demo
+feature: policy-cancellation
+owner: Application engineering
+purpose: A teaching template for a cross-repository verification plan.
+repositories:
+  - customer-portal
+  - policy-service
+  - billing-service
+preconditions:
+  - An isolated test environment and synthetic active policy exist.
+  - A permitted user and a forbidden user are available.
+acceptance:
+  - The permitted user can cancel an active policy.
+  - Repeated requests do not duplicate the cancellation or billing adjustment.
+  - Forbidden users cannot cancel the policy.
+  - Billing failure produces an observable recovery state.
+verification:
+  - kind: contract
+    behavior: Provider and consumer agree on cancellation payload and response.
+    command: null
+    status: not-configured
+  - kind: property
+    behavior: Replaying the same request leaves one effective cancellation.
+    command: null
+    status: not-configured
+  - kind: journey
+    behavior: User can complete, cancel, recover from error, and inspect persisted state.
+    command: null
+    status: not-configured
+  - kind: integration
+    behavior: Verify billing state and event delivery under retry and dependency failure.
+    command: null
+    status: not-configured
+qualification:
+  - Confirm the business rules with the product owner.
+  - Replace these scenarios with the real application routes and test data.
+  - Configure real commands and demonstrate a passing and failing execution.
+  - Bind evidence to the complete repository revision set.
+limitations:
+  - This is a planning artifact, not executable factory YAML.
+  - The v1 run contract has one repository revision; cross-repository attestations require an extension.

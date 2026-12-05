@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../../../../"><title>Gate decision — runs/repair/attempt-1/evaluation.json</title><link rel="stylesheet" href="/product-tokens.css"><link rel="stylesheet" href="/pilot-report.css"><link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/readable.css"><link rel="icon" href="/favicon.svg"></head><body class="artifact-view"><header class="artifact-bar"><a href="index.html">Back to execution report</a><span>lukeed/clsx</span></header><main><p class="report-type">RECORDED EVIDENCE</p><h1>Gate decision</h1><p class="artifact-location"><code>runs/repair/attempt-1/evaluation.json</code></p><p class="note">Source revision 925494cf31bcd97d3337aacd34e659e80cae7fe2. This is a readable presentation of the retained file.</p><article class="readable-document"><div class="readable-evaluation"><p><strong>Overall result:</strong> <span class="readable-status blocked">Blocked</span>. <strong>Next required stage:</strong> verify.</p><p class="note">A later stage marked “Not reached” was not accepted after an earlier block. Its listed checks explain the evidence requirements.</p><h3>Scope and policy decisions</h3><div class="table-wrap"><table class="readable-table"><caption>Each decision retains its recorded explanation.</caption><thead><tr><th scope="col">Rule or check</th><th scope="col">Result</th><th scope="col">Explanation</th></tr></thead><tbody><tr><th scope="row">Qualification</th><td><span class="readable-status pass">Passed</span></td><td>Factory is marked qualified; authority must be checked by the host.</td></tr><tr><th scope="row">Policy binding</th><td><span class="readable-status pass">Passed</span></td><td>Evidence and run must refer to the current factory digest.</td></tr><tr><th scope="row">Repository</th><td><span class="readable-status pass">Passed</span></td><td>Repository scope: lukeed/clsx</td></tr><tr><th scope="row">Paths</th><td><span class="readable-status pass">Passed</span></td><td>All declared paths are inside the allowed boundary.</td></tr><tr><th scope="row">File limit</th><td><span class="readable-status pass">Passed</span></td><td>2 changed files; limit 2.</td></tr><tr><th scope="row">Attempt limit</th><td><span class="readable-status pass">Passed</span></td><td>Attempt 1; limit 2.</td></tr></tbody></table></div><h3>Stage requirements</h3><div class="readable-stage"><h4>Capture intent — <span class="readable-status pass">Passed</span></h4><div class="table-wrap"><table class="readable-table"><caption>Each decision retains its recorded explanation.</caption><thead><tr><th scope="col">Rule or check</th><th scope="col">Result</th><th scope="col">Explanation</th></tr></thead><tbody><tr><th scope="row">Intent</th><td><span class="readable-status pass">Passed</span></td><td>Passing reported result, bound to the revision and factory.<small>Evidence: repair-1-intent</small></td></tr></tbody></table></div></div><div class="readable-stage"><h4>Map impact — <span class="readable-status pass">Passed</span></h4><div class="table-wrap"><table class="readable-table"><caption>Each decision retains its recorded explanation.</caption><thead><tr><th scope="col">Rule or check</th><th scope="col">Result</th><th scope="col">Explanation</th></tr></thead><tbody><tr><th scope="row">Architecture</th><td><span class="readable-status pass">Passed</span></td><td>Passing reported result, bound to the revision and factory.<small>Evidence: repair-1-architecture</small></td></tr></tbody></table></div></div><div class="readable-stage"><h4>Implement within fence — <span class="readable-status pass">Passed</span></h4><div class="table-wrap"><table class="readable-table"><caption>Each decision retains its recorded explanation.</caption><thead><tr><th scope="col">Rule or check</th><th scope="col">Result</th><th scope="col">Explanation</th></tr></thead><tbody><tr><th scope="row">Static</th><td><span class="readable-status pass">Passed</span></td><td>Passing reported result, bound to the revision and factory.<small>Evidence: repair-1-static</small></td></tr></tbody></table></div></div><div class="readable-stage"><h4>Verify behavior — <span class="readable-status blocked">Blocked</span></h4><div class="table-wrap"><table class="readable-table"><caption>Each decision retains its recorded explanation.</caption><thead><tr><th scope="col">Rule or check</th><th scope="col">Result</th><th scope="col">Explanation</th></tr></thead><tbody><tr><th scope="row">Unit</th><td><span class="readable-status blocked">Blocked</span></td><td>A failed or unexecuted result blocks this check.<small>Evidence: repair-1-unit</small></td></tr><tr><th scope="row">Contract</th><td><span class="readable-status blocked">Blocked</span></td><td>A failed or unexecuted result blocks this check.<small>Evidence: repair-1-contract</small></td></tr><tr><th scope="row">Property</th><td><span class="readable-status blocked">Blocked</span></td><td>A failed or unexecuted result blocks this check.<small>Evidence: repair-1-property</small></td></tr></tbody></table></div></div><div class="readable-stage"><h4>Owner review — <span class="readable-status waiting">Not reached</span></h4><div class="table-wrap"><table class="readable-table"><caption>Each decision retains its recorded explanation.</caption><thead><tr><th scope="col">Rule or check</th><th scope="col">Result</th><th scope="col">Explanation</th></tr></thead><tbody><tr><th scope="row">Human</th><td><span class="readable-status blocked">Blocked</span></td><td>Missing human evidence for Owner review.</td></tr></tbody></table></div></div><h3>Limits of this decision</h3><ul class="readable-list"><li>Reported evidence is not authenticated or fetched by this evaluator.</li><li>The host must attest producers, verify artifact hashes, and enforce permissions and branch protection.</li><li>A passing evaluation does not merge, deploy, or prove business correctness.</li></ul></div></article><section class="developer-download"><h2>Developer access</h2><a href="runs/repair/attempt-1/evaluation.json" download>Download original JSON</a><details class="raw-data"><summary>Developer data · raw JSON</summary><pre>{
+  &quot;status&quot;: &quot;blocked&quot;,
+  &quot;factoryDigest&quot;: &quot;e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8&quot;,
+  &quot;runId&quot;: &quot;repair-1&quot;,
+  &quot;evaluatedAt&quot;: &quot;2026-12-05T00:32:41.700Z&quot;,
+  &quot;fence&quot;: [
+    {
+      &quot;id&quot;: &quot;qualification&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;Factory is marked qualified; authority must be checked by the host.&quot;,
+      &quot;evidenceIds&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;policy-binding&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;Evidence and run must refer to the current factory digest.&quot;,
+      &quot;evidenceIds&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;repository&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;Repository scope: lukeed/clsx&quot;,
+      &quot;evidenceIds&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;paths&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;All declared paths are inside the allowed boundary.&quot;,
+      &quot;evidenceIds&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;file-limit&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;2 changed files; limit 2.&quot;,
+      &quot;evidenceIds&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;attempt-limit&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;Attempt 1; limit 2.&quot;,
+      &quot;evidenceIds&quot;: []
+    }
+  ],
+  &quot;stages&quot;: [
+    {
+      &quot;id&quot;: &quot;intent&quot;,
+      &quot;name&quot;: &quot;Capture intent&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;checks&quot;: [
+        {
+          &quot;id&quot;: &quot;intent&quot;,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;reason&quot;: &quot;Passing reported result, bound to the revision and factory.&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;repair-1-intent&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;impact&quot;,
+      &quot;name&quot;: &quot;Map impact&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;checks&quot;: [
+        {
+          &quot;id&quot;: &quot;architecture&quot;,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;reason&quot;: &quot;Passing reported result, bound to the revision and factory.&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;repair-1-architecture&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;implement&quot;,
+      &quot;name&quot;: &quot;Implement within fence&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;checks&quot;: [
+        {
+          &quot;id&quot;: &quot;static&quot;,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;reason&quot;: &quot;Passing reported result, bound to the revision and factory.&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;repair-1-static&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;verify&quot;,
+      &quot;name&quot;: &quot;Verify behavior&quot;,
+      &quot;status&quot;: &quot;blocked&quot;,
+      &quot;checks&quot;: [
+        {
+          &quot;id&quot;: &quot;unit&quot;,
+          &quot;status&quot;: &quot;blocked&quot;,
+          &quot;reason&quot;: &quot;A failed or unexecuted result blocks this check.&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;repair-1-unit&quot;
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;contract&quot;,
+          &quot;status&quot;: &quot;blocked&quot;,
+          &quot;reason&quot;: &quot;A failed or unexecuted result blocks this check.&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;repair-1-contract&quot;
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;property&quot;,
+          &quot;status&quot;: &quot;blocked&quot;,
+          &quot;reason&quot;: &quot;A failed or unexecuted result blocks this check.&quot;,
+          &quot;evidenceIds&quot;: [
+            &quot;repair-1-property&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;handoff&quot;,
+      &quot;name&quot;: &quot;Owner review&quot;,
+      &quot;status&quot;: &quot;waiting&quot;,
+      &quot;checks&quot;: [
+        {
+          &quot;id&quot;: &quot;human&quot;,
+          &quot;status&quot;: &quot;blocked&quot;,
+          &quot;reason&quot;: &quot;Missing human evidence for Owner review.&quot;,
+          &quot;evidenceIds&quot;: []
+        }
+      ]
+    }
+  ],
+  &quot;nextStage&quot;: &quot;verify&quot;,
+  &quot;limitations&quot;: [
+    &quot;Reported evidence is not authenticated or fetched by this evaluator.&quot;,
+    &quot;The host must attest producers, verify artifact hashes, and enforce permissions and branch protection.&quot;,
+    &quot;A passing evaluation does not merge, deploy, or prove business correctness.&quot;
+  ]
+}</pre></details></section></main></body></html>

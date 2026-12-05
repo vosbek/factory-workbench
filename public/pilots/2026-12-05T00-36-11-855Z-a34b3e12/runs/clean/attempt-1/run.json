@@ -1,0 +1,91 @@
+{
+  "id": "clean-1",
+  "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+  "revision": "846a6984b997551d17556b3855224783508d7fe9625b2dabbdd233eb17ae74d8",
+  "repository": "lukeed/clsx",
+  "author": "pilot-controller",
+  "attempt": 1,
+  "changedFiles": [
+    "test/factory-acceptance.mjs"
+  ],
+  "evidence": [
+    {
+      "id": "clean-1-intent",
+      "stage": "intent",
+      "kind": "intent",
+      "result": "pass",
+      "revision": "846a6984b997551d17556b3855224783508d7fe9625b2dabbdd233eb17ae74d8",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:36:12.166Z",
+      "artifact": "runs/clean/attempt-1/intent.json",
+      "artifactDigest": "18541b4d096fcd9c1d540417c574e7d403b99ac4aeb2a09b33906f13e43a426e",
+      "summary": "Explicit exercise and acceptance criteria recorded."
+    },
+    {
+      "id": "clean-1-architecture",
+      "stage": "impact",
+      "kind": "architecture",
+      "result": "pass",
+      "revision": "846a6984b997551d17556b3855224783508d7fe9625b2dabbdd233eb17ae74d8",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:36:12.169Z",
+      "artifact": "runs/clean/attempt-1/impact.json",
+      "artifactDigest": "97008eef2eb108b02a98d68e46685bade0a488e8cf74ef6bbd0179f66d4a4bd2",
+      "summary": "Source pin, narrow API scope and proposed paths recorded; no claim of comprehensive architecture analysis."
+    },
+    {
+      "id": "clean-1-static",
+      "stage": "implement",
+      "kind": "static",
+      "result": "pass",
+      "revision": "846a6984b997551d17556b3855224783508d7fe9625b2dabbdd233eb17ae74d8",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:36:12.236Z",
+      "artifact": "commands/07.json",
+      "artifactDigest": "6cfcbbbeec4b076f3a09fd2f5534253ef87aae9e20e6a9f3359a74a6f5b0a022",
+      "summary": "Actual Node syntax check; not a full lint or type-analysis suite."
+    },
+    {
+      "id": "clean-1-unit",
+      "stage": "verify",
+      "kind": "unit",
+      "result": "pass",
+      "revision": "846a6984b997551d17556b3855224783508d7fe9625b2dabbdd233eb17ae74d8",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-verifier",
+      "recordedAt": "2026-12-05T00:36:12.306Z",
+      "artifact": "commands/08.json",
+      "artifactDigest": "449cfbc34d090867e206e20967227cf278da4f54c268ff613e83910e811fb50c",
+      "summary": "Actual unit checks from the purpose-written pilot verifier."
+    },
+    {
+      "id": "clean-1-contract",
+      "stage": "verify",
+      "kind": "contract",
+      "result": "pass",
+      "revision": "846a6984b997551d17556b3855224783508d7fe9625b2dabbdd233eb17ae74d8",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-verifier",
+      "recordedAt": "2026-12-05T00:36:12.307Z",
+      "artifact": "commands/08.json",
+      "artifactDigest": "449cfbc34d090867e206e20967227cf278da4f54c268ff613e83910e811fb50c",
+      "summary": "Actual contract checks from the purpose-written pilot verifier."
+    },
+    {
+      "id": "clean-1-property",
+      "stage": "verify",
+      "kind": "property",
+      "result": "pass",
+      "revision": "846a6984b997551d17556b3855224783508d7fe9625b2dabbdd233eb17ae74d8",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-verifier",
+      "recordedAt": "2026-12-05T00:36:12.308Z",
+      "artifact": "commands/08.json",
+      "artifactDigest": "449cfbc34d090867e206e20967227cf278da4f54c268ff613e83910e811fb50c",
+      "summary": "Actual property checks from the purpose-written pilot verifier."
+    }
+  ]
+}

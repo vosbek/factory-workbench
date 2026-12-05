@@ -1,0 +1,11 @@
+{
+  "exercise": "Deliberately include falsy object keys, detect the fault, then restore the pinned source.",
+  "criteria": [
+    "Preserve ordering",
+    "Exclude falsy object keys and arguments",
+    "Flatten nested arrays",
+    "Do not change package metadata"
+  ],
+  "source": "https://github.com/lukeed/clsx/blob/925494cf31bcd97d3337aacd34e659e80cae7fe2/readme.md",
+  "scripted": true
+}

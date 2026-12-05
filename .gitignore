@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.factory/
+*.log
+.env*
+.playwright-mcp/
+.stryker-tmp/
+reports/
+shared-conversation.txt

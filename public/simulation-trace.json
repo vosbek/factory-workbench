@@ -1,0 +1,993 @@
+{
+  "mode": "simulation",
+  "evaluatedAt": "2026-12-04T15:00:00Z",
+  "explanation": "Synthetic observations, qualification, check results, and human approval. The real evaluator ran; application tests, implementation, approval, merge, and deployment did not.",
+  "discovery": {
+    "id": "api-change",
+    "name": "API contract change",
+    "intent": "api-change",
+    "occurrences": 5,
+    "repositories": [
+      "billing-service",
+      "gateway",
+      "notification-service",
+      "policy-service"
+    ],
+    "teams": [
+      "Application engineering",
+      "Platform architecture",
+      "Product operations",
+      "Quality engineering"
+    ],
+    "evidenceRefs": [
+      "correction-0",
+      "correction-1",
+      "correction-2",
+      "obs-0-0",
+      "obs-0-1",
+      "obs-0-2",
+      "obs-0-3",
+      "obs-0-4",
+      "obs-0-5",
+      "obs-1-0",
+      "obs-1-1",
+      "obs-1-2",
+      "obs-1-3",
+      "obs-1-4",
+      "obs-1-5",
+      "obs-2-0",
+      "obs-2-1",
+      "obs-2-2",
+      "obs-2-3",
+      "obs-2-4",
+      "obs-2-5",
+      "obs-3-0",
+      "obs-3-1",
+      "obs-3-2",
+      "obs-3-3",
+      "obs-3-4",
+      "obs-3-5",
+      "obs-4-0",
+      "obs-4-1",
+      "obs-4-2",
+      "obs-4-3",
+      "obs-4-4",
+      "obs-4-5"
+    ],
+    "contradictions": [
+      "correction-2"
+    ],
+    "handoffs": [
+      {
+        "from": "Application engineering",
+        "to": "Quality engineering",
+        "count": 5,
+        "evidenceRefs": [
+          "obs-0-3",
+          "obs-0-4",
+          "obs-1-3",
+          "obs-1-4",
+          "obs-2-3",
+          "obs-2-4",
+          "obs-3-3",
+          "obs-3-4",
+          "obs-4-3",
+          "obs-4-4"
+        ]
+      },
+      {
+        "from": "Platform architecture",
+        "to": "Application engineering",
+        "count": 5,
+        "evidenceRefs": [
+          "obs-0-1",
+          "obs-0-2",
+          "obs-1-1",
+          "obs-1-2",
+          "obs-2-1",
+          "obs-2-2",
+          "obs-3-1",
+          "obs-3-2",
+          "obs-4-1",
+          "obs-4-2"
+        ]
+      },
+      {
+        "from": "Product operations",
+        "to": "Platform architecture",
+        "count": 5,
+        "evidenceRefs": [
+          "obs-0-0",
+          "obs-0-1",
+          "obs-1-0",
+          "obs-1-1",
+          "obs-2-0",
+          "obs-2-1",
+          "obs-3-0",
+          "obs-3-1",
+          "obs-4-0",
+          "obs-4-1"
+        ]
+      },
+      {
+        "from": "Quality engineering",
+        "to": "Application engineering",
+        "count": 5,
+        "evidenceRefs": [
+          "obs-0-4",
+          "obs-0-5",
+          "obs-1-4",
+          "obs-1-5",
+          "obs-2-4",
+          "obs-2-5",
+          "obs-3-4",
+          "obs-3-5",
+          "obs-4-4",
+          "obs-4-5"
+        ]
+      }
+    ],
+    "coverage": 100,
+    "gaps": [],
+    "status": "contested"
+  },
+  "draft": {
+    "version": 1,
+    "id": "api-change",
+    "name": "API contract change",
+    "purpose": "A reviewable paved path for api contract change.",
+    "owner": "Application engineering",
+    "status": "draft",
+    "evidenceRefs": [
+      "correction-0",
+      "correction-1",
+      "correction-2",
+      "obs-0-0",
+      "obs-0-1",
+      "obs-0-2",
+      "obs-0-3",
+      "obs-0-4",
+      "obs-0-5",
+      "obs-1-0",
+      "obs-1-1",
+      "obs-1-2",
+      "obs-1-3",
+      "obs-1-4",
+      "obs-1-5",
+      "obs-2-0",
+      "obs-2-1",
+      "obs-2-2",
+      "obs-2-3",
+      "obs-2-4",
+      "obs-2-5",
+      "obs-3-0",
+      "obs-3-1",
+      "obs-3-2",
+      "obs-3-3",
+      "obs-3-4",
+      "obs-3-5",
+      "obs-4-0",
+      "obs-4-1",
+      "obs-4-2",
+      "obs-4-3",
+      "obs-4-4",
+      "obs-4-5"
+    ],
+    "fence": {
+      "repositories": [
+        "billing-service",
+        "gateway",
+        "notification-service",
+        "policy-service"
+      ],
+      "allowedPathPrefixes": [
+        "src/",
+        "tests/"
+      ],
+      "deniedPathPrefixes": [
+        ".github/",
+        "infra/",
+        ".env"
+      ],
+      "maxFiles": 20,
+      "maxAttempts": 3,
+      "maxEvidenceAgeHours": 24,
+      "producers": [
+        "ci"
+      ],
+      "reviewers": [
+        "team-owner"
+      ]
+    },
+    "stages": [
+      {
+        "id": "intent",
+        "name": "Capture intent",
+        "component": "capture-intent",
+        "owner": "Product owner",
+        "instruction": "Record acceptance criteria, exclusions, and a reproducible outcome.",
+        "checks": [
+          "intent"
+        ]
+      },
+      {
+        "id": "impact",
+        "name": "Map the impact",
+        "component": "analyze-impact",
+        "owner": "Application team",
+        "instruction": "Trace affected repositories and contracts; identify missing ownership.",
+        "checks": [
+          "architecture"
+        ]
+      },
+      {
+        "id": "implement",
+        "name": "Implement in bounds",
+        "component": "implement",
+        "owner": "Engineering harness",
+        "instruction": "Use the approved pattern within the fence; supply static analysis evidence.",
+        "checks": [
+          "static"
+        ]
+      },
+      {
+        "id": "verify",
+        "name": "Verify the behavior",
+        "component": "verify",
+        "owner": "Independent verifier",
+        "instruction": "Exercise acceptance criteria and negative cases at this exact revision.",
+        "checks": [
+          "static",
+          "unit",
+          "contract",
+          "integration",
+          "property"
+        ]
+      },
+      {
+        "id": "handoff",
+        "name": "Owner handoff",
+        "component": "human-review",
+        "owner": "Team owner",
+        "instruction": "Inspect the diff and evidence; record a decision for this revision and policy.",
+        "checks": [
+          "human"
+        ]
+      }
+    ]
+  },
+  "teachingFactory": {
+    "version": 1,
+    "id": "api-change",
+    "name": "API contract change",
+    "purpose": "A reviewable paved path for api contract change.",
+    "owner": "Application engineering",
+    "status": "qualified",
+    "evidenceRefs": [
+      "correction-0",
+      "correction-1",
+      "correction-2",
+      "obs-0-0",
+      "obs-0-1",
+      "obs-0-2",
+      "obs-0-3",
+      "obs-0-4",
+      "obs-0-5",
+      "obs-1-0",
+      "obs-1-1",
+      "obs-1-2",
+      "obs-1-3",
+      "obs-1-4",
+      "obs-1-5",
+      "obs-2-0",
+      "obs-2-1",
+      "obs-2-2",
+      "obs-2-3",
+      "obs-2-4",
+      "obs-2-5",
+      "obs-3-0",
+      "obs-3-1",
+      "obs-3-2",
+      "obs-3-3",
+      "obs-3-4",
+      "obs-3-5",
+      "obs-4-0",
+      "obs-4-1",
+      "obs-4-2",
+      "obs-4-3",
+      "obs-4-4",
+      "obs-4-5"
+    ],
+    "fence": {
+      "repositories": [
+        "billing-service",
+        "gateway",
+        "notification-service",
+        "policy-service"
+      ],
+      "allowedPathPrefixes": [
+        "src/",
+        "tests/"
+      ],
+      "deniedPathPrefixes": [
+        ".github/",
+        "infra/",
+        ".env"
+      ],
+      "maxFiles": 20,
+      "maxAttempts": 3,
+      "maxEvidenceAgeHours": 24,
+      "producers": [
+        "ci"
+      ],
+      "reviewers": [
+        "team-owner"
+      ]
+    },
+    "stages": [
+      {
+        "id": "intent",
+        "name": "Capture intent",
+        "component": "capture-intent",
+        "owner": "Product owner",
+        "instruction": "Record acceptance criteria, exclusions, and a reproducible outcome.",
+        "checks": [
+          "intent"
+        ]
+      },
+      {
+        "id": "impact",
+        "name": "Map the impact",
+        "component": "analyze-impact",
+        "owner": "Application team",
+        "instruction": "Trace affected repositories and contracts; identify missing ownership.",
+        "checks": [
+          "architecture"
+        ]
+      },
+      {
+        "id": "implement",
+        "name": "Implement in bounds",
+        "component": "implement",
+        "owner": "Engineering harness",
+        "instruction": "Use the approved pattern within the fence; supply static analysis evidence.",
+        "checks": [
+          "static"
+        ]
+      },
+      {
+        "id": "verify",
+        "name": "Verify the behavior",
+        "component": "verify",
+        "owner": "Independent verifier",
+        "instruction": "Exercise acceptance criteria and negative cases at this exact revision.",
+        "checks": [
+          "static",
+          "unit",
+          "contract",
+          "integration",
+          "property"
+        ]
+      },
+      {
+        "id": "handoff",
+        "name": "Owner handoff",
+        "component": "human-review",
+        "owner": "Team owner",
+        "instruction": "Inspect the diff and evidence; record a decision for this revision and policy.",
+        "checks": [
+          "human"
+        ]
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "run": {
+        "id": "demo-missing",
+        "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+        "repository": "billing-service",
+        "revision": "demo-head",
+        "author": "demo-implementer",
+        "attempt": 1,
+        "changedFiles": [
+          "src/handler.ts",
+          "tests/handler.test.ts"
+        ],
+        "evidence": [
+          {
+            "id": "demo-intent-intent",
+            "stage": "intent",
+            "kind": "intent",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/intent/intent",
+            "artifactDigest": "f1e31f358a2b6be3f90dfe99045d452e03c226d400fdf2f80ae0fcf7592e5a68",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-impact-architecture",
+            "stage": "impact",
+            "kind": "architecture",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/impact/architecture",
+            "artifactDigest": "ac018f5a36ee5886fa9ac1a33fdf2fd60c04a5a7bde4e825128424c4562491f8",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-implement-static",
+            "stage": "implement",
+            "kind": "static",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/implement/static",
+            "artifactDigest": "fa56244c64727781fc777697ea76d584f622acf28c41974e7421771a87f2ae5b",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-static",
+            "stage": "verify",
+            "kind": "static",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/static",
+            "artifactDigest": "2a9c0ac43c018d27e339677604d337dfc401209a5da0839908ba33eeb463cf2c",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-unit",
+            "stage": "verify",
+            "kind": "unit",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/unit",
+            "artifactDigest": "1c3783741ce04fca3c4ddec9986985f8be2bee34543da1eeeaea970ce4cfef81",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-integration",
+            "stage": "verify",
+            "kind": "integration",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/integration",
+            "artifactDigest": "08bdd6261a913c9c42d2257c4409e16733743f571aa56ab6762efc53a9ad219f",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-property",
+            "stage": "verify",
+            "kind": "property",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/property",
+            "artifactDigest": "2beb78c5f901280ee37437cad11d6f6d10c3da4b3dc48e71ad62f327223e5c84",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-handoff-human",
+            "stage": "handoff",
+            "kind": "human",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "team-owner",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/handoff/human",
+            "artifactDigest": "d2bf04b1d374d0b16344c1bb4efa527d7daafb5d837a58e9c2b65c9b38b743c4",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          }
+        ]
+      },
+      "decision": {
+        "status": "blocked",
+        "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+        "runId": "demo-missing",
+        "evaluatedAt": "2026-12-04T15:00:00Z",
+        "fence": [
+          {
+            "id": "qualification",
+            "status": "pass",
+            "reason": "Factory is marked qualified; authority must be checked by the host.",
+            "evidenceIds": []
+          },
+          {
+            "id": "policy-binding",
+            "status": "pass",
+            "reason": "Evidence and run must refer to the current factory digest.",
+            "evidenceIds": []
+          },
+          {
+            "id": "repository",
+            "status": "pass",
+            "reason": "Repository scope: billing-service",
+            "evidenceIds": []
+          },
+          {
+            "id": "paths",
+            "status": "pass",
+            "reason": "All declared paths are inside the allowed boundary.",
+            "evidenceIds": []
+          },
+          {
+            "id": "file-limit",
+            "status": "pass",
+            "reason": "2 changed files; limit 20.",
+            "evidenceIds": []
+          },
+          {
+            "id": "attempt-limit",
+            "status": "pass",
+            "reason": "Attempt 1; limit 3.",
+            "evidenceIds": []
+          }
+        ],
+        "stages": [
+          {
+            "id": "intent",
+            "name": "Capture intent",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "intent",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-intent-intent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "name": "Map the impact",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "architecture",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-impact-architecture"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "implement",
+            "name": "Implement in bounds",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "static",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-implement-static"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "name": "Verify the behavior",
+            "status": "blocked",
+            "checks": [
+              {
+                "id": "static",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-static"
+                ]
+              },
+              {
+                "id": "unit",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-unit"
+                ]
+              },
+              {
+                "id": "contract",
+                "status": "blocked",
+                "reason": "Missing contract evidence for Verify the behavior.",
+                "evidenceIds": []
+              },
+              {
+                "id": "integration",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-integration"
+                ]
+              },
+              {
+                "id": "property",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-property"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "handoff",
+            "name": "Owner handoff",
+            "status": "waiting",
+            "checks": [
+              {
+                "id": "human",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-handoff-human"
+                ]
+              }
+            ]
+          }
+        ],
+        "nextStage": "verify",
+        "limitations": [
+          "Reported evidence is not authenticated or fetched by this evaluator.",
+          "The host must attest producers, verify artifact hashes, and enforce permissions and branch protection.",
+          "A passing evaluation does not merge, deploy, or prove business correctness."
+        ]
+      }
+    },
+    {
+      "run": {
+        "id": "demo-passing",
+        "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+        "repository": "billing-service",
+        "revision": "demo-head",
+        "author": "demo-implementer",
+        "attempt": 2,
+        "changedFiles": [
+          "src/handler.ts",
+          "tests/handler.test.ts"
+        ],
+        "evidence": [
+          {
+            "id": "demo-intent-intent",
+            "stage": "intent",
+            "kind": "intent",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/intent/intent",
+            "artifactDigest": "f1e31f358a2b6be3f90dfe99045d452e03c226d400fdf2f80ae0fcf7592e5a68",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-impact-architecture",
+            "stage": "impact",
+            "kind": "architecture",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/impact/architecture",
+            "artifactDigest": "ac018f5a36ee5886fa9ac1a33fdf2fd60c04a5a7bde4e825128424c4562491f8",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-implement-static",
+            "stage": "implement",
+            "kind": "static",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/implement/static",
+            "artifactDigest": "fa56244c64727781fc777697ea76d584f622acf28c41974e7421771a87f2ae5b",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-static",
+            "stage": "verify",
+            "kind": "static",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/static",
+            "artifactDigest": "2a9c0ac43c018d27e339677604d337dfc401209a5da0839908ba33eeb463cf2c",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-unit",
+            "stage": "verify",
+            "kind": "unit",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/unit",
+            "artifactDigest": "1c3783741ce04fca3c4ddec9986985f8be2bee34543da1eeeaea970ce4cfef81",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-contract",
+            "stage": "verify",
+            "kind": "contract",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/contract",
+            "artifactDigest": "03fc9eff95fdbd38bbc19dfdaf1acdbc165a71cbfbdb796cf3d685277b0b6474",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-integration",
+            "stage": "verify",
+            "kind": "integration",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/integration",
+            "artifactDigest": "08bdd6261a913c9c42d2257c4409e16733743f571aa56ab6762efc53a9ad219f",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-verify-property",
+            "stage": "verify",
+            "kind": "property",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "ci",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/verify/property",
+            "artifactDigest": "2beb78c5f901280ee37437cad11d6f6d10c3da4b3dc48e71ad62f327223e5c84",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          },
+          {
+            "id": "demo-handoff-human",
+            "stage": "handoff",
+            "kind": "human",
+            "result": "pass",
+            "revision": "demo-head",
+            "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+            "producer": "team-owner",
+            "recordedAt": "2026-12-04T15:00:00Z",
+            "artifact": "demo://evidence/handoff/human",
+            "artifactDigest": "d2bf04b1d374d0b16344c1bb4efa527d7daafb5d837a58e9c2b65c9b38b743c4",
+            "summary": "Synthetic passing result for teaching. No application tests were executed."
+          }
+        ]
+      },
+      "decision": {
+        "status": "ready-for-handoff",
+        "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+        "runId": "demo-passing",
+        "evaluatedAt": "2026-12-04T15:00:00Z",
+        "fence": [
+          {
+            "id": "qualification",
+            "status": "pass",
+            "reason": "Factory is marked qualified; authority must be checked by the host.",
+            "evidenceIds": []
+          },
+          {
+            "id": "policy-binding",
+            "status": "pass",
+            "reason": "Evidence and run must refer to the current factory digest.",
+            "evidenceIds": []
+          },
+          {
+            "id": "repository",
+            "status": "pass",
+            "reason": "Repository scope: billing-service",
+            "evidenceIds": []
+          },
+          {
+            "id": "paths",
+            "status": "pass",
+            "reason": "All declared paths are inside the allowed boundary.",
+            "evidenceIds": []
+          },
+          {
+            "id": "file-limit",
+            "status": "pass",
+            "reason": "2 changed files; limit 20.",
+            "evidenceIds": []
+          },
+          {
+            "id": "attempt-limit",
+            "status": "pass",
+            "reason": "Attempt 2; limit 3.",
+            "evidenceIds": []
+          }
+        ],
+        "stages": [
+          {
+            "id": "intent",
+            "name": "Capture intent",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "intent",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-intent-intent"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "name": "Map the impact",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "architecture",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-impact-architecture"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "implement",
+            "name": "Implement in bounds",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "static",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-implement-static"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "name": "Verify the behavior",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "static",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-static"
+                ]
+              },
+              {
+                "id": "unit",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-unit"
+                ]
+              },
+              {
+                "id": "contract",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-contract"
+                ]
+              },
+              {
+                "id": "integration",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-integration"
+                ]
+              },
+              {
+                "id": "property",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-verify-property"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "handoff",
+            "name": "Owner handoff",
+            "status": "pass",
+            "checks": [
+              {
+                "id": "human",
+                "status": "pass",
+                "reason": "Passing reported result, bound to the revision and factory.",
+                "evidenceIds": [
+                  "demo-handoff-human"
+                ]
+              }
+            ]
+          }
+        ],
+        "nextStage": null,
+        "limitations": [
+          "Reported evidence is not authenticated or fetched by this evaluator.",
+          "The host must attest producers, verify artifact hashes, and enforce permissions and branch protection.",
+          "A passing evaluation does not merge, deploy, or prove business correctness."
+        ]
+      }
+    }
+  ],
+  "gardener": [
+    {
+      "id": "failure:breaking-contract",
+      "title": "Prevent breaking contract",
+      "status": "proposed",
+      "occurrences": 3,
+      "evidenceRefs": [
+        "correction-0",
+        "correction-1",
+        "correction-2"
+      ],
+      "recommendation": "Reproduce the correction, find the governing decision, then encode the smallest executable constraint.",
+      "qualification": [
+        "Confirm scope with the owning team",
+        "Add a failing counterexample",
+        "Add a valid example that remains allowed",
+        "Replay historical changes and measure false positives",
+        "Review the policy diff before promotion"
+      ]
+    },
+    {
+      "id": "failure:keyboard-navigation",
+      "title": "Prevent keyboard navigation",
+      "status": "proposed",
+      "occurrences": 1,
+      "evidenceRefs": [
+        "correction-5"
+      ],
+      "recommendation": "Reproduce the correction, find the governing decision, then encode the smallest executable constraint.",
+      "qualification": [
+        "Confirm scope with the owning team",
+        "Add a failing counterexample",
+        "Add a valid example that remains allowed",
+        "Replay historical changes and measure false positives",
+        "Review the policy diff before promotion"
+      ]
+    }
+  ]
+}

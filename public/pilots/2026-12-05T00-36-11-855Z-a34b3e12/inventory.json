@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "clsx inventory",
+  "mode": "imported",
+  "expectedRepositories": 1,
+  "records": [
+    {
+      "id": "file-a8d34747ce3037c8",
+      "source": "repository",
+      "locator": ".github/workflows/ci.yml:1",
+      "title": "Inventory: .github/workflows/ci.yml",
+      "excerpt": "File present (1114 bytes). Presence alone does not establish readiness.",
+      "observedAt": "2026-12-05T00:36:12.139Z",
+      "revision": "2d79d9d8f508a547eef6ceee77be5fed9cb4e08a7630a31c5b22253090d18006",
+      "repository": "clsx",
+      "team": "unknown",
+      "workItem": "inventory:clsx/.github/workflows/ci.yml",
+      "intent": "unknown",
+      "activity": "inventory",
+      "authority": "observed",
+      "tags": [
+        "inventory"
+      ],
+      "contradicts": []
+    },
+    {
+      "id": "file-ec1a6f190ff51cd9",
+      "source": "repository",
+      "locator": "bench/package.json:1",
+      "title": "Inventory: bench/package.json",
+      "excerpt": "File present (160 bytes). Presence alone does not establish readiness.",
+      "observedAt": "2026-12-05T00:36:12.139Z",
+      "revision": "eda967367d0b2b80ede023b73291ddf399d68d8c9fbf7b992d4c108059bddf40",
+      "repository": "clsx",
+      "team": "unknown",
+      "workItem": "inventory:clsx/bench/package.json",
+      "intent": "unknown",
+      "activity": "inventory",
+      "authority": "observed",
+      "tags": [
+        "inventory"
+      ],
+      "contradicts": []
+    },
+    {
+      "id": "file-16f75b1bf66ff41d",
+      "source": "repository",
+      "locator": "package.json:1",
+      "title": "Inventory: package.json",
+      "excerpt": "File present (1252 bytes). Presence alone does not establish readiness.",
+      "observedAt": "2026-12-05T00:36:12.139Z",
+      "revision": "a80dea5e44994567c5ef4970c1817eebe8122a96fd21023614c4c69a7dec5131",
+      "repository": "clsx",
+      "team": "unknown",
+      "workItem": "inventory:clsx/package.json",
+      "intent": "unknown",
+      "activity": "inventory",
+      "authority": "observed",
+      "tags": [
+        "inventory"
+      ],
+      "contradicts": []
+    }
+  ]
+}

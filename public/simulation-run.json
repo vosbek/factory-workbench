@@ -1,0 +1,131 @@
+{
+  "id": "demo-passing",
+  "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+  "repository": "billing-service",
+  "revision": "demo-head",
+  "author": "demo-implementer",
+  "attempt": 2,
+  "changedFiles": [
+    "src/handler.ts",
+    "tests/handler.test.ts"
+  ],
+  "evidence": [
+    {
+      "id": "demo-intent-intent",
+      "stage": "intent",
+      "kind": "intent",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/intent/intent",
+      "artifactDigest": "f1e31f358a2b6be3f90dfe99045d452e03c226d400fdf2f80ae0fcf7592e5a68",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-impact-architecture",
+      "stage": "impact",
+      "kind": "architecture",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/impact/architecture",
+      "artifactDigest": "ac018f5a36ee5886fa9ac1a33fdf2fd60c04a5a7bde4e825128424c4562491f8",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-implement-static",
+      "stage": "implement",
+      "kind": "static",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/implement/static",
+      "artifactDigest": "fa56244c64727781fc777697ea76d584f622acf28c41974e7421771a87f2ae5b",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-verify-static",
+      "stage": "verify",
+      "kind": "static",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/verify/static",
+      "artifactDigest": "2a9c0ac43c018d27e339677604d337dfc401209a5da0839908ba33eeb463cf2c",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-verify-unit",
+      "stage": "verify",
+      "kind": "unit",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/verify/unit",
+      "artifactDigest": "1c3783741ce04fca3c4ddec9986985f8be2bee34543da1eeeaea970ce4cfef81",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-verify-contract",
+      "stage": "verify",
+      "kind": "contract",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/verify/contract",
+      "artifactDigest": "03fc9eff95fdbd38bbc19dfdaf1acdbc165a71cbfbdb796cf3d685277b0b6474",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-verify-integration",
+      "stage": "verify",
+      "kind": "integration",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/verify/integration",
+      "artifactDigest": "08bdd6261a913c9c42d2257c4409e16733743f571aa56ab6762efc53a9ad219f",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-verify-property",
+      "stage": "verify",
+      "kind": "property",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "ci",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/verify/property",
+      "artifactDigest": "2beb78c5f901280ee37437cad11d6f6d10c3da4b3dc48e71ad62f327223e5c84",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    },
+    {
+      "id": "demo-handoff-human",
+      "stage": "handoff",
+      "kind": "human",
+      "result": "pass",
+      "revision": "demo-head",
+      "factoryDigest": "798d93cbea359dd1c08b63897ac3dea9cc92d8641b1265b82cdd9c1122b06d2e",
+      "producer": "team-owner",
+      "recordedAt": "2026-12-04T15:00:00Z",
+      "artifact": "demo://evidence/handoff/human",
+      "artifactDigest": "d2bf04b1d374d0b16344c1bb4efa527d7daafb5d837a58e9c2b65c9b38b743c4",
+      "summary": "Synthetic passing result for teaching. No application tests were executed."
+    }
+  ]
+}

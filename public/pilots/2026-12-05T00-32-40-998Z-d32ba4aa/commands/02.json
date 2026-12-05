@@ -1,0 +1,11 @@
+{
+  "executable": "git",
+  "args": [
+    "status",
+    "--porcelain"
+  ],
+  "exitCode": 0,
+  "durationMs": 90.1,
+  "stdout": "",
+  "stderr": ""
+}

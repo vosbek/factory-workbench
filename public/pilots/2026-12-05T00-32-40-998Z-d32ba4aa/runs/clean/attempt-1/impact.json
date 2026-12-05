@@ -1,0 +1,8 @@
+{
+  "pin": "925494cf31bcd97d3337aacd34e659e80cae7fe2",
+  "sourceSha256": "a577c500f65ed167cea489dd39c149c36880f959fc6ca24e4e1cc545cb7a53e1",
+  "changedFiles": [
+    "test/factory-acceptance.mjs"
+  ],
+  "scope": "Single dependency-free function; exercise selection is manual, not discovered from organization history."
+}

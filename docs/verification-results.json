@@ -1,0 +1,17 @@
+﻿{
+    "date":  "2026-12-04",
+    "coreAndIntegrationTests":  66,
+    "browserTests":  5,
+    "mutationTarget":  "src/core/factory.ts",
+    "mutationScore":  94.39,
+    "mutants":  303,
+    "killed":  286,
+    "survived":  16,
+    "uncovered":  1,
+    "build":  "passed",
+    "dependencyAudit":  "0 known vulnerabilities",
+    "archviz":  {
+                    "errors":  0,
+                    "warnings":  4
+                }
+}

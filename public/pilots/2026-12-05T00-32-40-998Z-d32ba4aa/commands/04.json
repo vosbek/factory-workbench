@@ -1,0 +1,11 @@
+{
+  "executable": "git",
+  "args": [
+    "show",
+    "925494cf31bcd97d3337aacd34e659e80cae7fe2:package.json"
+  ],
+  "exitCode": 0,
+  "durationMs": 40,
+  "stdout": "{\n  \"name\": \"clsx\",\n  \"version\": \"2.1.1\",\n  \"repository\": \"lukeed/clsx\",\n  \"description\": \"A tiny (239B) utility for constructing className strings conditionally.\",\n  \"module\": \"dist/clsx.mjs\",\n  \"unpkg\": \"dist/clsx.min.js\",\n  \"main\": \"dist/clsx.js\",\n  \"types\": \"clsx.d.ts\",\n  \"license\": \"MIT\",\n  \"exports\": {\n    \".\": {\n      \"import\": {\n        \"types\": \"./clsx.d.mts\",\n        \"default\": \"./dist/clsx.mjs\"\n      },\n      \"default\": {\n        \"types\": \"./clsx.d.ts\",\n        \"default\": \"./dist/clsx.js\"\n      }\n    },\n    \"./lite\": {\n      \"import\": {\n        \"types\": \"./clsx.d.mts\",\n        \"default\": \"./dist/lite.mjs\"\n      },\n      \"default\": {\n        \"types\": \"./clsx.d.ts\",\n        \"default\": \"./dist/lite.js\"\n      }\n    }\n  },\n  \"author\": {\n    \"name\": \"Luke Edwards\",\n    \"email\": \"luke.edwards05@gmail.com\",\n    \"url\": \"https://lukeed.com\"\n  },\n  \"engines\": {\n    \"node\": \">=6\"\n  },\n  \"scripts\": {\n    \"build\": \"node bin\",\n    \"test\": \"uvu -r esm test\"\n  },\n  \"files\": [\n    \"*.d.mts\",\n    \"*.d.ts\",\n    \"dist\"\n  ],\n  \"keywords\": [\n    \"classes\",\n    \"classname\",\n    \"classnames\"\n  ],\n  \"devDependencies\": {\n    \"esm\": \"3.2.25\",\n    \"terser\": \"4.8.0\",\n    \"uvu\": \"0.5.4\"\n  }\n}\n",
+  "stderr": ""
+}

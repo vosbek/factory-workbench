@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Retained evidence is byte-addressed by its manifest. Never normalize it.
+public/pilots/** -text
+*.png binary

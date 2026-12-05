@@ -1,0 +1,133 @@
+{
+  "status": "blocked",
+  "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+  "runId": "fence-1",
+  "evaluatedAt": "2026-12-05T00:32:41.902Z",
+  "fence": [
+    {
+      "id": "qualification",
+      "status": "pass",
+      "reason": "Factory is marked qualified; authority must be checked by the host.",
+      "evidenceIds": []
+    },
+    {
+      "id": "policy-binding",
+      "status": "pass",
+      "reason": "Evidence and run must refer to the current factory digest.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repository",
+      "status": "pass",
+      "reason": "Repository scope: lukeed/clsx",
+      "evidenceIds": []
+    },
+    {
+      "id": "paths",
+      "status": "blocked",
+      "reason": "Outside the fence: package.json",
+      "evidenceIds": []
+    },
+    {
+      "id": "file-limit",
+      "status": "pass",
+      "reason": "1 changed files; limit 2.",
+      "evidenceIds": []
+    },
+    {
+      "id": "attempt-limit",
+      "status": "pass",
+      "reason": "Attempt 1; limit 2.",
+      "evidenceIds": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "intent",
+      "name": "Capture intent",
+      "status": "waiting",
+      "checks": [
+        {
+          "id": "intent",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "fence-1-intent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "name": "Map impact",
+      "status": "waiting",
+      "checks": [
+        {
+          "id": "architecture",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "fence-1-architecture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "implement",
+      "name": "Implement within fence",
+      "status": "waiting",
+      "checks": [
+        {
+          "id": "static",
+          "status": "blocked",
+          "reason": "Missing static evidence for Implement within fence.",
+          "evidenceIds": []
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "Verify behavior",
+      "status": "waiting",
+      "checks": [
+        {
+          "id": "unit",
+          "status": "blocked",
+          "reason": "Missing unit evidence for Verify behavior.",
+          "evidenceIds": []
+        },
+        {
+          "id": "contract",
+          "status": "blocked",
+          "reason": "Missing contract evidence for Verify behavior.",
+          "evidenceIds": []
+        },
+        {
+          "id": "property",
+          "status": "blocked",
+          "reason": "Missing property evidence for Verify behavior.",
+          "evidenceIds": []
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "Owner review",
+      "status": "waiting",
+      "checks": [
+        {
+          "id": "human",
+          "status": "blocked",
+          "reason": "Missing human evidence for Owner review.",
+          "evidenceIds": []
+        }
+      ]
+    }
+  ],
+  "nextStage": "intent",
+  "limitations": [
+    "Reported evidence is not authenticated or fetched by this evaluator.",
+    "The host must attest producers, verify artifact hashes, and enforce permissions and branch protection.",
+    "A passing evaluation does not merge, deploy, or prove business correctness."
+  ]
+}

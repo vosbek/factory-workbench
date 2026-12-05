@@ -1,0 +1,39 @@
+{
+  "id": "fence-1",
+  "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+  "revision": "50686718c004a80ce54e8843d3691a20a36a44300bb4887243a52a3e9f94b95e",
+  "repository": "lukeed/clsx",
+  "author": "pilot-controller",
+  "attempt": 1,
+  "changedFiles": [
+    "package.json"
+  ],
+  "evidence": [
+    {
+      "id": "fence-1-intent",
+      "stage": "intent",
+      "kind": "intent",
+      "result": "pass",
+      "revision": "50686718c004a80ce54e8843d3691a20a36a44300bb4887243a52a3e9f94b95e",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:32:41.892Z",
+      "artifact": "runs/fence/attempt-1/intent.json",
+      "artifactDigest": "f076e88f9f2aca39e3f681f56013606168e4884442d545a06faf3ba2efaa6882",
+      "summary": "Explicit exercise and acceptance criteria recorded."
+    },
+    {
+      "id": "fence-1-architecture",
+      "stage": "impact",
+      "kind": "architecture",
+      "result": "pass",
+      "revision": "50686718c004a80ce54e8843d3691a20a36a44300bb4887243a52a3e9f94b95e",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:32:41.898Z",
+      "artifact": "runs/fence/attempt-1/impact.json",
+      "artifactDigest": "80cda5f23cca6b8bf28c4067740d8811b85b07a283e729c16eeb6bed38daeee1",
+      "summary": "Source pin, narrow API scope and proposed paths recorded; no claim of comprehensive architecture analysis."
+    }
+  ]
+}

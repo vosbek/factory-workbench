@@ -1,0 +1,11 @@
+{
+  "executable": "C:\\devl\\workspace\\factories\\.factory\\chart-venv\\Scripts\\python.exe",
+  "args": [
+    "C:\\devl\\workspace\\factories\\scripts\\render-pilot-charts.py",
+    "C:\\devl\\workspace\\factories\\public\\pilots\\2026-12-05T00-36-11-855Z-a34b3e12"
+  ],
+  "exitCode": 0,
+  "durationMs": 1054.5,
+  "stdout": "Rendered 3 SVG figures and 3 PNG figures from recorded run data.\r\n",
+  "stderr": "C:\\devl\\workspace\\factories\\.factory\\chart-venv\\Lib\\site-packages\\matplotlib\\patches.py:2975: RuntimeWarning: divide by zero encountered in scalar divide\r\n  f2 = self.rad / d2\r\nC:\\devl\\workspace\\factories\\.factory\\chart-venv\\Lib\\site-packages\\matplotlib\\patches.py:2978: RuntimeWarning: invalid value encountered in scalar multiply\r\n  (cx + dx2 * f2, cy + dy2 * f2)])\r\n"
+}

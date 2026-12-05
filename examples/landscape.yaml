@@ -1,0 +1,138 @@
+﻿description: Customer services ecosystem — inferred factory handoffs (demo)
+resources:
+  - id: team-0
+    name: Application engineering
+    owner: Application engineering
+    boundary: group
+    verify: Ownership and handoff semantics require team validation.
+  - id: team-1
+    name: Platform architecture
+    owner: Platform architecture
+    boundary: group
+    verify: Ownership and handoff semantics require team validation.
+  - id: team-2
+    name: Product operations
+    owner: Product operations
+    boundary: group
+    verify: Ownership and handoff semantics require team validation.
+  - id: team-3
+    name: Quality engineering
+    owner: Quality engineering
+    boundary: group
+    verify: Ownership and handoff semantics require team validation.
+perspectives:
+  - name: API contract change
+    shows:
+      - team-0
+      - team-1
+      - team-2
+      - team-3
+    relations:
+      - from: team-0
+        to: team-3
+        label: 5 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-0-3, obs-0-4, obs-1-3, obs-1-4, obs-2-3, obs-2-4, obs-3-3,
+          obs-3-4, obs-4-3, obs-4-4"
+      - from: team-1
+        to: team-0
+        label: 5 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-0-1, obs-0-2, obs-1-1, obs-1-2, obs-2-1, obs-2-2, obs-3-1,
+          obs-3-2, obs-4-1, obs-4-2"
+      - from: team-2
+        to: team-1
+        label: 5 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-0-0, obs-0-1, obs-1-0, obs-1-1, obs-2-0, obs-2-1, obs-3-0,
+          obs-3-1, obs-4-0, obs-4-1"
+      - from: team-3
+        to: team-0
+        label: 5 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-0-4, obs-0-5, obs-1-4, obs-1-5, obs-2-4, obs-2-5, obs-3-4,
+          obs-3-5, obs-4-4, obs-4-5"
+    notes: "contested; 5 work items. "
+  - name: UI feature change
+    shows:
+      - team-0
+      - team-1
+      - team-2
+      - team-3
+    relations:
+      - from: team-0
+        to: team-3
+        label: 3 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-5-3, obs-5-4, obs-6-3, obs-6-4, obs-7-3, obs-7-4"
+      - from: team-1
+        to: team-0
+        label: 3 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-5-1, obs-5-2, obs-6-1, obs-6-2, obs-7-1, obs-7-2"
+      - from: team-2
+        to: team-1
+        label: 3 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-5-0, obs-5-1, obs-6-0, obs-6-1, obs-7-0, obs-7-1"
+      - from: team-3
+        to: team-0
+        label: 3 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-5-4, obs-5-5, obs-6-4, obs-6-5, obs-7-4, obs-7-5"
+    notes: "candidate; 3 work items. "
+  - name: Business rule change
+    shows:
+      - team-0
+      - team-1
+      - team-2
+      - team-3
+    relations:
+      - from: team-0
+        to: team-3
+        label: 2 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-8-3, obs-8-4, obs-9-3, obs-9-4"
+      - from: team-1
+        to: team-0
+        label: 2 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-8-1, obs-8-2, obs-9-1, obs-9-2"
+      - from: team-2
+        to: team-1
+        label: 2 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-8-0, obs-8-1, obs-9-0, obs-9-1"
+      - from: team-3
+        to: team-0
+        label: 2 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-8-4, obs-8-5, obs-9-4, obs-9-5"
+    notes: candidate; 2 work items. Fewer than 3 distinct work items; validate
+      recurrence
+  - name: Dependency upgrade
+    shows:
+      - team-0
+      - team-2
+    relations:
+      - from: team-2
+        to: team-0
+        label: 1 work items
+        confidence: inferred
+        description: "Time-ordered observations, not proof of causality. Evidence:
+          obs-10-0, obs-10-2"
+    notes: candidate; 1 work items. No design observation; No verify observation; No
+      release observation; Fewer than 3 distinct work items; validate
+      recurrence; No source marked as an approved decision; confirm authority

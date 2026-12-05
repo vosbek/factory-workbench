@@ -1,0 +1,11 @@
+{
+  "executable": "C:\\devl\\nodejs\\node.exe",
+  "args": [
+    "--check",
+    "C:\\devl\\workspace\\factories\\.factory\\pilots\\2026-12-05T00-36-11-855Z-a34b3e12\\clean\\attempt-1\\src\\index.js"
+  ],
+  "exitCode": 0,
+  "durationMs": 51.5,
+  "stdout": "",
+  "stderr": ""
+}

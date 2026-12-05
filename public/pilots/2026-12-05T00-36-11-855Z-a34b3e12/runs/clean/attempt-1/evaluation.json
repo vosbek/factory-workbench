@@ -1,0 +1,141 @@
+{
+  "status": "blocked",
+  "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+  "runId": "clean-1",
+  "evaluatedAt": "2026-12-05T00:36:12.309Z",
+  "fence": [
+    {
+      "id": "qualification",
+      "status": "pass",
+      "reason": "Factory is marked qualified; authority must be checked by the host.",
+      "evidenceIds": []
+    },
+    {
+      "id": "policy-binding",
+      "status": "pass",
+      "reason": "Evidence and run must refer to the current factory digest.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repository",
+      "status": "pass",
+      "reason": "Repository scope: lukeed/clsx",
+      "evidenceIds": []
+    },
+    {
+      "id": "paths",
+      "status": "pass",
+      "reason": "All declared paths are inside the allowed boundary.",
+      "evidenceIds": []
+    },
+    {
+      "id": "file-limit",
+      "status": "pass",
+      "reason": "1 changed files; limit 2.",
+      "evidenceIds": []
+    },
+    {
+      "id": "attempt-limit",
+      "status": "pass",
+      "reason": "Attempt 1; limit 2.",
+      "evidenceIds": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "intent",
+      "name": "Capture intent",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "intent",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "clean-1-intent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "name": "Map impact",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "architecture",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "clean-1-architecture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "implement",
+      "name": "Implement within fence",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "static",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "clean-1-static"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "Verify behavior",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "unit",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "clean-1-unit"
+          ]
+        },
+        {
+          "id": "contract",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "clean-1-contract"
+          ]
+        },
+        {
+          "id": "property",
+          "status": "pass",
+          "reason": "Passing reported result, bound to the revision and factory.",
+          "evidenceIds": [
+            "clean-1-property"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "Owner review",
+      "status": "blocked",
+      "checks": [
+        {
+          "id": "human",
+          "status": "blocked",
+          "reason": "Missing human evidence for Owner review.",
+          "evidenceIds": []
+        }
+      ]
+    }
+  ],
+  "nextStage": "handoff",
+  "limitations": [
+    "Reported evidence is not authenticated or fetched by this evaluator.",
+    "The host must attest producers, verify artifact hashes, and enforce permissions and branch protection.",
+    "A passing evaluation does not merge, deploy, or prove business correctness."
+  ]
+}

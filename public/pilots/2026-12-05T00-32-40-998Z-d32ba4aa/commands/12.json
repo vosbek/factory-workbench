@@ -1,0 +1,11 @@
+{
+  "executable": "C:\\devl\\nodejs\\node.exe",
+  "args": [
+    "C:\\devl\\workspace\\factories\\.factory\\pilots\\2026-12-05T00-32-40-998Z-d32ba4aa\\repair\\attempt-2\\test\\factory-acceptance.mjs",
+    "C:\\devl\\workspace\\factories\\.factory\\pilots\\2026-12-05T00-32-40-998Z-d32ba4aa\\repair\\attempt-2\\src\\index.js"
+  ],
+  "exitCode": 0,
+  "durationMs": 62.3,
+  "stdout": "{\n  \"suite\": \"Factory pilot acceptance checks (not the upstream full suite)\",\n  \"cases\": [\n    {\n      \"name\": \"named and default exports agree\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"empty input produces an empty string\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"strings preserve order and spacing\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"falsy scalar arguments are discarded\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"objects include only truthy keys\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"nested arrays flatten in order\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"mixed inputs obey the documented API\",\n      \"kind\": \"contract\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"conditional class composition across 256 flag combinations\",\n      \"kind\": \"property\",\n      \"passed\": true,\n      \"examples\": 256\n    },\n    {\n      \"name\": \"nesting and falsy insertion preserve 64 class sequences\",\n      \"kind\": \"property\",\n      \"passed\": true,\n      \"examples\": 64\n    }\n  ],\n  \"passed\": 9,\n  \"failed\": 0\n}\n",
+  "stderr": ""
+}

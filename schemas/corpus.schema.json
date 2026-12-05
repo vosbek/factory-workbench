@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "demo",
+        "imported"
+      ]
+    },
+    "expectedRepositories": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 10000
+    },
+    "records": {
+      "maxItems": 50000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "github",
+              "jira",
+              "figma",
+              "glean",
+              "repository",
+              "manual"
+            ]
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "team": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "workItem": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "api-change",
+              "business-rule",
+              "ui-change",
+              "dependency-update",
+              "incident",
+              "unknown"
+            ]
+          },
+          "activity": {
+            "type": "string",
+            "enum": [
+              "intake",
+              "design",
+              "implement",
+              "review",
+              "verify",
+              "release",
+              "correction",
+              "inventory"
+            ]
+          },
+          "authority": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "inferred",
+              "approved"
+            ]
+          },
+          "tags": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            }
+          },
+          "contradicts": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "locator",
+          "title",
+          "excerpt",
+          "observedAt",
+          "revision",
+          "repository",
+          "team",
+          "workItem",
+          "intent",
+          "activity",
+          "authority",
+          "tags",
+          "contradicts"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "mode",
+    "expectedRepositories",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generated from src/core/schema.ts. Runtime validation also enforces uniqueness, safe paths, references, and required human gates."
+}

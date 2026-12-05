@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "factory-workbench": {
+      "command": "node",
+      "args": [
+        "--import",
+        "C:/devl/workspace/factories/node_modules/tsx/dist/loader.mjs",
+        "C:/devl/workspace/factories/src/mcp.ts"
+      ]
+    }
+  }
+}

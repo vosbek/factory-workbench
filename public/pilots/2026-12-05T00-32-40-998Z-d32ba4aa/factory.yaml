@@ -1,0 +1,66 @@
+version: 1
+id: clsx-public-pilot
+name: Conditional class composition pilot
+purpose: Controlled local regression exercises against a reviewed public source
+  snapshot. No upstream authority.
+owner: local-pilot
+status: qualified
+evidenceRefs: []
+fence:
+  repositories:
+    - lukeed/clsx
+  allowedPathPrefixes:
+    - src/
+    - test/
+  deniedPathPrefixes:
+    - package.json
+    - .github/
+    - infra/
+  maxFiles: 2
+  maxAttempts: 2
+  maxEvidenceAgeHours: 24
+  producers:
+    - pilot-controller
+    - pilot-verifier
+  reviewers:
+    - repository-owner
+stages:
+  - id: intent
+    name: Capture intent
+    component: capture-intent
+    owner: pilot-controller
+    instruction: State the explicit exercise and documented acceptance criteria.
+    checks:
+      - intent
+  - id: impact
+    name: Map impact
+    component: analyze-impact
+    owner: pilot-controller
+    instruction: Bind source pin and declared paths to the narrow class-composition API.
+    checks:
+      - architecture
+  - id: implement
+    name: Implement within fence
+    component: implement
+    owner: pilot-controller
+    instruction: Check the fence before each controlled write and validate
+      JavaScript syntax.
+    checks:
+      - static
+  - id: verify
+    name: Verify behavior
+    component: verify
+    owner: pilot-verifier
+    instruction: Run unit, contract and bounded property checks in an actual Node
+      subprocess.
+    checks:
+      - unit
+      - contract
+      - property
+  - id: handoff
+    name: Owner review
+    component: human-review
+    owner: repository-owner
+    instruction: Await actual owner approval. This pilot never supplies it.
+    checks:
+      - human

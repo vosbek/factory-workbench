@@ -1,0 +1,92 @@
+{
+  "id": "repair-1",
+  "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+  "revision": "54b9d37e46289dd929018a97308988f19a1ef50dcf6dc6f95dd73f8c58c8888d",
+  "repository": "lukeed/clsx",
+  "author": "pilot-controller",
+  "attempt": 1,
+  "changedFiles": [
+    "src/index.js",
+    "test/factory-acceptance.mjs"
+  ],
+  "evidence": [
+    {
+      "id": "repair-1-intent",
+      "stage": "intent",
+      "kind": "intent",
+      "result": "pass",
+      "revision": "54b9d37e46289dd929018a97308988f19a1ef50dcf6dc6f95dd73f8c58c8888d",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:36:12.321Z",
+      "artifact": "runs/repair/attempt-1/intent.json",
+      "artifactDigest": "7e1f2446799108eed03c7aad2e19c8dd1de7e6409e99a52270fa08a209b0c99c",
+      "summary": "Explicit exercise and acceptance criteria recorded."
+    },
+    {
+      "id": "repair-1-architecture",
+      "stage": "impact",
+      "kind": "architecture",
+      "result": "pass",
+      "revision": "54b9d37e46289dd929018a97308988f19a1ef50dcf6dc6f95dd73f8c58c8888d",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:36:12.324Z",
+      "artifact": "runs/repair/attempt-1/impact.json",
+      "artifactDigest": "2da87589cb57da96588ec6344b344883485f1166e335d3e63ff375ac71a5201c",
+      "summary": "Source pin, narrow API scope and proposed paths recorded; no claim of comprehensive architecture analysis."
+    },
+    {
+      "id": "repair-1-static",
+      "stage": "implement",
+      "kind": "static",
+      "result": "pass",
+      "revision": "54b9d37e46289dd929018a97308988f19a1ef50dcf6dc6f95dd73f8c58c8888d",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-controller",
+      "recordedAt": "2026-12-05T00:36:12.387Z",
+      "artifact": "commands/09.json",
+      "artifactDigest": "bd35a94de0fda303d7705e3d49f960c4c4cd730c806c2b2a962dc8c8781e3c3e",
+      "summary": "Actual Node syntax check; not a full lint or type-analysis suite."
+    },
+    {
+      "id": "repair-1-unit",
+      "stage": "verify",
+      "kind": "unit",
+      "result": "fail",
+      "revision": "54b9d37e46289dd929018a97308988f19a1ef50dcf6dc6f95dd73f8c58c8888d",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-verifier",
+      "recordedAt": "2026-12-05T00:36:12.454Z",
+      "artifact": "commands/10.json",
+      "artifactDigest": "fc661272309715ff3e3acbf62999ce31ccbd6fc0ca3e2b2b15e9f2efbfa56e36",
+      "summary": "Actual unit checks from the purpose-written pilot verifier."
+    },
+    {
+      "id": "repair-1-contract",
+      "stage": "verify",
+      "kind": "contract",
+      "result": "fail",
+      "revision": "54b9d37e46289dd929018a97308988f19a1ef50dcf6dc6f95dd73f8c58c8888d",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-verifier",
+      "recordedAt": "2026-12-05T00:36:12.455Z",
+      "artifact": "commands/10.json",
+      "artifactDigest": "fc661272309715ff3e3acbf62999ce31ccbd6fc0ca3e2b2b15e9f2efbfa56e36",
+      "summary": "Actual contract checks from the purpose-written pilot verifier."
+    },
+    {
+      "id": "repair-1-property",
+      "stage": "verify",
+      "kind": "property",
+      "result": "fail",
+      "revision": "54b9d37e46289dd929018a97308988f19a1ef50dcf6dc6f95dd73f8c58c8888d",
+      "factoryDigest": "e869039d4057edf98174c383337b8be977e66605881ccc064064f136069c20b8",
+      "producer": "pilot-verifier",
+      "recordedAt": "2026-12-05T00:36:12.456Z",
+      "artifact": "commands/10.json",
+      "artifactDigest": "fc661272309715ff3e3acbf62999ce31ccbd6fc0ca3e2b2b15e9f2efbfa56e36",
+      "summary": "Actual property checks from the purpose-written pilot verifier."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+    },
+    "factoryDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "attempt": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "changedFiles": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000
+      }
+    },
+    "evidence": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+          },
+          "stage": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "intent",
+              "architecture",
+              "static",
+              "unit",
+              "property",
+              "contract",
+              "integration",
+              "journey",
+              "accessibility",
+              "security",
+              "mutation",
+              "formal",
+              "human"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "not-run"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "factoryDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "producer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "artifact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "artifactDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "id",
+          "stage",
+          "kind",
+          "result",
+          "revision",
+          "factoryDigest",
+          "producer",
+          "recordedAt",
+          "artifact",
+          "artifactDigest",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "factoryDigest",
+    "revision",
+    "repository",
+    "author",
+    "attempt",
+    "changedFiles",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generated from src/core/schema.ts. Runtime validation also enforces uniqueness, safe paths, references, and required human gates."
+}

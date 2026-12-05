@@ -1,0 +1,603 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #202124;
+  background: #fff;
+  font-synthesis: none;
+  line-height: 1.5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 40px 48px;
+}
+a,
+.text-button {
+  color: #174c88;
+  text-underline-offset: 2px;
+}
+a:hover,
+.text-button:hover {
+  color: #002c5f;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid #b4bbc2;
+  padding-bottom: 12px;
+  font-size: 12px;
+  color: #515861;
+}
+header a:last-child {
+  margin-left: auto;
+}
+h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 26px 0 20px;
+}
+h2 {
+  font-size: 19px;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+h3 {
+  font-size: 15px;
+  margin: 20px 0 10px;
+}
+p {
+  margin: 10px 0 16px;
+  max-width: 100ch;
+}
+section {
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid #b4bbc2;
+  scroll-margin-top: 18px;
+}
+.run-section {
+  border-top: 1px solid #e1e3e6;
+  margin-top: 20px;
+  padding-top: 0;
+}
+.run-section:first-of-type {
+  border-top: 0;
+}
+.metadata {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr);
+  gap: 4px 16px;
+  font-size: 12px;
+  margin: 0 0 20px;
+}
+.metadata dt {
+  color: #515861;
+}
+.metadata dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 13px;
+}
+code,
+pre,
+.numeric,
+.ledger {
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.5;
+}
+caption {
+  text-align: left;
+  color: #515861;
+  font-size: 12px;
+  padding: 0 0 10px;
+}
+th,
+td {
+  padding: 8px 10px;
+  vertical-align: top;
+  border-bottom: 1px solid #e1e3e6;
+}
+th:first-child,
+td:first-child {
+  padding-left: 0;
+}
+thead th {
+  border-bottom: 1px solid #90979f;
+  background: #f5f6f7;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody th {
+  font-weight: 400;
+}
+td code {
+  font-size: 11px;
+}
+.attempts {
+  min-width: 820px;
+}
+.attempts td,
+.attempts th {
+  white-space: nowrap;
+}
+.result {
+  font:
+    12px Consolas,
+    "Liberation Mono",
+    monospace;
+  color: #515861;
+}
+.result.pass {
+  color: #276040;
+}
+.result.fail,
+.failed-cell a {
+  color: #a02020;
+  font-weight: 700;
+}
+.result.pending {
+  color: #795400;
+}
+.note {
+  font-size: 12px;
+  color: #515861;
+}
+.attempt-note small {
+  display: block;
+  color: #515861;
+  margin-top: 5px;
+}
+.evidence-links {
+  white-space: normal;
+  font-size: 12px;
+}
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.assertion summary {
+  color: #8d2525;
+}
+details {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 0;
+  font-weight: 600;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0 18px;
+  padding: 10px 14px;
+  border-left: 2px solid #b4bbc2;
+  line-height: 1.5;
+  background: #f8f9fa;
+}
+.assertion pre {
+  border-left-color: #a02020;
+  background: #fff;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 20px 0 10px;
+  font-size: 12px;
+}
+.filters label:not(:first-child) {
+  margin-left: 6px;
+}
+select,
+input,
+button {
+  font:
+    12px Arial,
+    sans-serif;
+  color: #202124;
+}
+select,
+input[type="search"],
+button:not(.text-button) {
+  border: 1px solid #9da4ac;
+  border-radius: 2px;
+  background: white;
+  padding: 6px 8px;
+}
+button {
+  cursor: pointer;
+}
+input[type="search"] {
+  width: 220px;
+  min-width: 140px;
+}
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.ledger-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+#event-count {
+  color: #515861;
+}
+.ledger-wrap {
+  max-height: 640px;
+  overflow: auto;
+  border-top: 1px solid #b4bbc2;
+  border-bottom: 1px solid #b4bbc2;
+}
+.ledger {
+  font-size: 11px;
+  min-width: 880px;
+}
+.ledger thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.ledger td {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.ledger td:nth-child(-n + 4) {
+  white-space: nowrap;
+}
+.ledger td:last-child {
+  width: 55%;
+  min-width: 350px;
+}
+.ledger details {
+  margin: 0;
+}
+.ledger summary {
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  padding: 0;
+}
+.ledger summary strong {
+  font-weight: 600;
+}
+.ledger summary span {
+  display: block;
+  color: #515861;
+  margin-top: 3px;
+}
+.ledger time,
+.ledger small {
+  display: block;
+}
+.ledger small {
+  font-size: 10px;
+  color: #515861;
+}
+.ledger pre {
+  max-width: 620px;
+  font-size: 11px;
+}
+.ledger .selected-event {
+  background: #eef3fa;
+}
+.ledger .attention summary strong {
+  color: #8d2525;
+}
+.ledger .empty td {
+  padding: 20px;
+}
+.numeric {
+  text-align: right;
+}
+li {
+  margin-bottom: 10px;
+  max-width: 105ch;
+}
+figure {
+  margin: 15px 0;
+  max-width: 700px;
+}
+figure img {
+  width: 100%;
+  height: auto;
+}
+figcaption {
+  font-size: 12px;
+  color: #515861;
+}
+footer {
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid #b4bbc2;
+  color: #515861;
+  font-size: 12px;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #174c88;
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -10000px;
+}
+.skip:focus {
+  left: 20px;
+  top: 5px;
+  background: white;
+  padding: 5px;
+}
+@media (max-width: 650px) {
+  main {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  header {
+    gap: 12px;
+  }
+  header span {
+    display: none;
+  }
+  .metadata {
+    grid-template-columns: 75px minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  section {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .filters .check-label {
+    grid-column: 1 / -1;
+  }
+  .filters input[type="search"] {
+    width: 100%;
+  }
+  .filters label:not(:first-child) {
+    margin-left: 0;
+  }
+  .ledger-wrap {
+    max-height: 500px;
+  }
+  .ledger pre {
+    width: auto;
+    max-width: 100%;
+  }
+  .ledger {
+    display: block;
+    min-width: 0;
+  }
+  .ledger thead {
+    display: none;
+  }
+  .ledger tbody,
+  .ledger tr {
+    display: block;
+  }
+  .ledger tr {
+    padding: 10px 0;
+    border-bottom: 1px solid #e1e3e6;
+  }
+  .ledger td {
+    border: 0;
+    padding: 3px 8px 3px 0;
+  }
+  .ledger td:nth-child(-n + 4) {
+    display: inline-block;
+    white-space: normal;
+  }
+  .ledger td:first-child::before {
+    content: "#";
+  }
+  .ledger td:last-child {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .ledger-controls {
+    gap: 8px;
+  }
+  .attempt-note small code {
+    font-size: 11px;
+  }
+}
+@media print {
+  main {
+    max-width: none;
+    padding: 0;
+    font-size: 10pt;
+  }
+  header,
+  nav,
+  .skip,
+  .filters,
+  .ledger-controls,
+  button {
+    display: none;
+  }
+  section {
+    break-inside: auto;
+  }
+  .table-wrap,
+  .ledger-wrap {
+    max-height: none;
+    overflow: visible;
+  }
+  .ledger {
+    min-width: 0;
+    font-size: 8pt;
+  }
+  .ledger td:last-child {
+    min-width: 0;
+  }
+  a {
+    color: inherit;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  tr,
+  pre {
+    break-inside: avoid;
+  }
+  #events {
+    display: none;
+  }
+  details:not([open]) {
+    display: none;
+  }
+}
+
+/* Execution traces are event projections, not interactive execution controls. */
+.execution-trace {
+  display: block;
+  width: 100%;
+  min-width: 780px;
+  max-width: 1000px;
+  margin: 16px 0 0;
+  overflow: visible;
+}
+.execution-trace text {
+  font:
+    12px Consolas,
+    "Liberation Mono",
+    monospace;
+  fill: #202124;
+}
+.execution-trace .active-trace {
+  font-weight: 700;
+}
+.execution-trace .configured-path {
+  stroke: #a0a6ac;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  fill: none;
+}
+.execution-trace .observed-path {
+  stroke: #394d60;
+  stroke-width: 2;
+  fill: none;
+}
+.execution-trace .retry-path {
+  stroke: #795400;
+  stroke-width: 1.5;
+  fill: none;
+}
+.execution-trace .trace-node {
+  stroke: #394d60;
+  stroke-width: 1.5;
+}
+.execution-trace .visited {
+  fill: #394d60;
+}
+.execution-trace .unvisited {
+  fill: white;
+  stroke: #a0a6ac;
+}
+.execution-trace .stopped {
+  fill: #a02020;
+  stroke: #a02020;
+}
+.execution-trace .pending {
+  fill: white;
+  stroke: #795400;
+  stroke-width: 2;
+}
+.execution-trace .trace-ref {
+  fill: #174c88;
+  text-decoration: underline;
+  font-size: 11px;
+}
+.execution-trace a {
+  cursor: pointer;
+}
+.execution-trace a:focus-visible {
+  outline: 2px solid #174c88;
+}
+.transition-snapshot[hidden] {
+  display: none;
+}
+.action-table th:first-child {
+  width: 25%;
+}
+.action-table td:nth-child(2) {
+  width: 12%;
+}
+.action-table pre {
+  max-height: 260px;
+  overflow: auto;
+}
+.action-status {
+  font-family: Consolas, "Liberation Mono", monospace;
+}
+.action-status.denied {
+  color: #a02020;
+}
+.action-status.blocked {
+  color: #795400;
+}
+.action-status.conditional {
+  color: #174c88;
+}
+.action-status.unsupported {
+  color: #515861;
+}
+#transition-select {
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .action-table {
+    min-width: 600px;
+  }
+}

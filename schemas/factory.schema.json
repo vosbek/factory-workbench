@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "qualified"
+      ]
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+      }
+    },
+    "fence": {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "allowedPathPrefixes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "deniedPathPrefixes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "maxFiles": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 10000
+        },
+        "maxAttempts": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "maxEvidenceAgeHours": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 8760
+        },
+        "producers": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "reviewers": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        }
+      },
+      "required": [
+        "repositories",
+        "allowedPathPrefixes",
+        "deniedPathPrefixes",
+        "maxFiles",
+        "maxAttempts",
+        "maxEvidenceAgeHours",
+        "producers",
+        "reviewers"
+      ],
+      "additionalProperties": false
+    },
+    "stages": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,159}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "component": {
+            "type": "string",
+            "enum": [
+              "capture-intent",
+              "analyze-impact",
+              "implement",
+              "verify",
+              "human-review"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "instruction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          },
+          "checks": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "intent",
+                "architecture",
+                "static",
+                "unit",
+                "property",
+                "contract",
+                "integration",
+                "journey",
+                "accessibility",
+                "security",
+                "mutation",
+                "formal",
+                "human"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "component",
+          "owner",
+          "instruction",
+          "checks"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "name",
+    "purpose",
+    "owner",
+    "status",
+    "evidenceRefs",
+    "fence",
+    "stages"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generated from src/core/schema.ts. Runtime validation also enforces uniqueness, safe paths, references, and required human gates."
+}

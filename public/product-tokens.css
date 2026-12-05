@@ -1,0 +1,28 @@
+:root {
+  --font-ui:
+    Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-code: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --fg: #17283c;
+  --fg-muted: #536477;
+  --surface: #ffffff;
+  --canvas: #f8fafc;
+  --rail: #f1f5f9;
+  --border: #d7e0e9;
+  --border-strong: #99aabd;
+  --accent: #245da5;
+  --accent-hover: #184576;
+  --accent-tint: #e7effb;
+  --success: #246243;
+  --warning: #80540c;
+  --danger: #a32a32;
+  --radius-control: 5px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --rail-width: 218px;
+  --bar-height: 60px;
+}
