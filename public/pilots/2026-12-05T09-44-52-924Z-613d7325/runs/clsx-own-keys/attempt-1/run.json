@@ -1,0 +1,91 @@
+{
+  "id": "clsx-own-keys-1",
+  "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+  "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+  "repository": "lukeed/clsx",
+  "author": "codex",
+  "attempt": 1,
+  "changedFiles": [
+    "src/index.js"
+  ],
+  "evidence": [
+    {
+      "id": "clsx-own-keys-1-intent",
+      "stage": "intent",
+      "kind": "intent",
+      "result": "pass",
+      "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+      "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+      "producer": "factory-controller",
+      "recordedAt": "2026-12-05T09:45:12.823Z",
+      "artifact": "task.json",
+      "artifactDigest": "e7f3e92178d46015693255e3dce44af871881a1a0b26e4be993533e0c457a517",
+      "summary": "Recorded task specification; not a product-owner approval."
+    },
+    {
+      "id": "clsx-own-keys-1-architecture",
+      "stage": "impact",
+      "kind": "architecture",
+      "result": "pass",
+      "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+      "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+      "producer": "factory-controller",
+      "recordedAt": "2026-12-05T09:45:12.823Z",
+      "artifact": "source-inventory.json",
+      "artifactDigest": "69afb1f0db79278540753e84a00e4e5c913ce82c3efd2b381ed21da036c781e2",
+      "summary": "Pinned source inventory and bounded file scope; not comprehensive architecture analysis."
+    },
+    {
+      "id": "clsx-own-keys-1-static",
+      "stage": "implement",
+      "kind": "static",
+      "result": "pass",
+      "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+      "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+      "producer": "factory-controller",
+      "recordedAt": "2026-12-05T09:45:12.823Z",
+      "artifact": "runs/clsx-own-keys/attempt-1/syntax.json",
+      "artifactDigest": "678ce90bbae988e5cfd6fb8e2cb5d5b0dd95b8ecc3b1b63c4291e4ce99ea3d7f",
+      "summary": "Independent Node syntax check."
+    },
+    {
+      "id": "clsx-own-keys-1-unit",
+      "stage": "verify",
+      "kind": "unit",
+      "result": "pass",
+      "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+      "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+      "producer": "container-verifier",
+      "recordedAt": "2026-12-05T09:45:12.823Z",
+      "artifact": "runs/clsx-own-keys/attempt-1/behavior.json",
+      "artifactDigest": "174b117609949f08d79fdd50ff7430d8e249d570a9164e92ca764eb303b0f22e",
+      "summary": "Controller-owned checks ran in a network-disabled read-only container."
+    },
+    {
+      "id": "clsx-own-keys-1-contract",
+      "stage": "verify",
+      "kind": "contract",
+      "result": "pass",
+      "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+      "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+      "producer": "container-verifier",
+      "recordedAt": "2026-12-05T09:45:12.823Z",
+      "artifact": "runs/clsx-own-keys/attempt-1/behavior.json",
+      "artifactDigest": "174b117609949f08d79fdd50ff7430d8e249d570a9164e92ca764eb303b0f22e",
+      "summary": "Controller-owned checks ran in a network-disabled read-only container."
+    },
+    {
+      "id": "clsx-own-keys-1-property",
+      "stage": "verify",
+      "kind": "property",
+      "result": "pass",
+      "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+      "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+      "producer": "container-verifier",
+      "recordedAt": "2026-12-05T09:45:12.823Z",
+      "artifact": "runs/clsx-own-keys/attempt-1/behavior.json",
+      "artifactDigest": "174b117609949f08d79fdd50ff7430d8e249d570a9164e92ca764eb303b0f22e",
+      "summary": "Controller-owned checks ran in a network-disabled read-only container."
+    }
+  ]
+}

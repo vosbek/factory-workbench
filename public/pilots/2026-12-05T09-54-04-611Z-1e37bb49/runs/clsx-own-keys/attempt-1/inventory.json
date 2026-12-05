@@ -1,0 +1,86 @@
+{
+  ".editorconfig": {
+    "sha256": "6c2f329268bcf6507ec2221e546b2f2567cb8bab00a38ec4030e002f3eacc838",
+    "bytes": 224
+  },
+  ".github/FUNDING.yml": {
+    "sha256": "bb530c8cd938c0577933b8c4ebd82639f1665b5864b6f1ba0b42678eba03b071",
+    "bytes": 16
+  },
+  ".github/workflows/ci.yml": {
+    "sha256": "2d79d9d8f508a547eef6ceee77be5fed9cb4e08a7630a31c5b22253090d18006",
+    "bytes": 1114
+  },
+  ".gitignore": {
+    "sha256": "49ba2895189a1094d5e7fb2633fb59d0deb241a0e226a2813fcc1a56712c1197",
+    "bytes": 56
+  },
+  "bench/chrome.png": {
+    "sha256": "80275ab8246796bb953ab918649c633aa0a0dfa1191bf9879d6b15321655798d",
+    "bytes": 7164
+  },
+  "bench/firefox.png": {
+    "sha256": "2ef3784f9516fe63e5579a85616ddaed0ccabcea75608adc1ea5bc3a85302e9c",
+    "bytes": 6784
+  },
+  "bench/index.js": {
+    "sha256": "0fb7a71a934573b1f001a7765b99e524dd7fd98f856015fb58802ddc68b166c4",
+    "bytes": 1395
+  },
+  "bench/package.json": {
+    "sha256": "eda967367d0b2b80ede023b73291ddf399d68d8c9fbf7b992d4c108059bddf40",
+    "bytes": 160
+  },
+  "bench/readme.md": {
+    "sha256": "3df2cca36bfeaec9e66ac6ac72d0b4d0092eaebd5ed6e389c55aba1297b24578",
+    "bytes": 2411
+  },
+  "bench/safari.png": {
+    "sha256": "4c83598c8f1bad62a15932a72e56ec4f495dbcb0fcce9badf864a825458ba0d9",
+    "bytes": 6469
+  },
+  "bin/index.js": {
+    "sha256": "ea82c384da8a4438466feb50c3163009bc79dfa9838ebceac2e3b60ca3eff000",
+    "bytes": 1865
+  },
+  "clsx.d.mts": {
+    "sha256": "bcdce191c72ed07bbefe5aba01f76ff254e605ffaa49291a0fda8c5166204e4b",
+    "bytes": 284
+  },
+  "clsx.d.ts": {
+    "sha256": "814e2dd2cd50cce25a9b68d965041615e522ae411bc3595474769289b83c9bb6",
+    "bytes": 347
+  },
+  "license": {
+    "sha256": "bd3d45c67c661b5a4caca3187d6d09722a5065869a6896c26ed50e06f0f0b3c3",
+    "bytes": 1113
+  },
+  "package.json": {
+    "sha256": "a80dea5e44994567c5ef4970c1817eebe8122a96fd21023614c4c69a7dec5131",
+    "bytes": 1252
+  },
+  "readme.md": {
+    "sha256": "9191a3a425f92a4d33b782921340d3bf84eec65192d23ed2f66c7f417014ab26",
+    "bytes": 4157
+  },
+  "src/index.js": {
+    "sha256": "92851698e6045ab8a4693eabe71930fb24669042fa19b9c9748fb8997819682f",
+    "bytes": 796
+  },
+  "src/lite.js": {
+    "sha256": "79fa1a5fa17979d1e276050a8754e50c90f4a22650285ee1665f6008b63d5023",
+    "bytes": 249
+  },
+  "test/classnames.js": {
+    "sha256": "3c63e494a3bf6f82c4e037015e4fa84aaf423c468404bbdfc3b2d20c2ddc5903",
+    "bytes": 2589
+  },
+  "test/index.js": {
+    "sha256": "02f80f8a95dfd43ed009c4f2aa13d88cee2f42590210bcd71f11c9139a43227b",
+    "bytes": 2837
+  },
+  "test/lite.js": {
+    "sha256": "d791df84c38c90e056265cc7f9bed7b67fb8b135eb6071e8966736e35bbc3a36",
+    "bytes": 1583
+  }
+}

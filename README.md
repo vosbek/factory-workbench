@@ -24,7 +24,12 @@ Open the URL Vite prints (normally `http://127.0.0.1:5173`). The example contain
 - Gardener proposals with positive/negative examples and historical replay as qualification requirements.
 - CLI, tested MCP stdio server, Claude Code plugin skill, and documented Copilot/Devin setup.
 - Exportable factory bundles and an Archviz-compatible inferred handoff map.
+- Actual Codex CLI execution for a reviewed public-repository change, with controller-applied proposals, isolated container verification, bounded retries, and retained evidence. [Run instructions and boundaries](docs/CLI-EXECUTION.md).
 - A public-repository pilot with real subprocess checks, a bounded scripted repair, a guarded write, a durable stage/loop event log, and downloadable charts.
+
+## Actual coding CLI run
+
+Open [the Codex run](http://127.0.0.1:5173/pilot.html?source=agent) to inspect the baseline, agent proposal, diff and independently verified checks. Launch a new run with `npm run factory -- run examples/clsx-own-keys.task.json --publish`. Codex login and a working Podman engine with the Node verifier image are required; see [setup](docs/CLI-EXECUTION.md).
 
 ## Public-repository run workspace
 
@@ -66,7 +71,7 @@ Tests cover strict schemas, negative/adversarial gates, generated properties, al
 
 ## Scope and trust
 
-This is a working **local foundation**. Live enterprise synchronization, autonomous semantic mining, a durable execution scheduler, signed evidence, and authenticated approvals are not implemented. The browser laboratory simulates results; it does not run application tests. Gate evaluation checks supplied declarations, so the harness must authenticate producers, verify artifacts and diffs, enforce permissions, and protect policy. No command merges or deploys.
+This is a working **local foundation**. Live enterprise synchronization, autonomous semantic mining, a durable execution scheduler, signed evidence, and authenticated approvals are not implemented. The new `factory run` path invokes Codex CLI for the registered clsx recipe; other execution adapters are not implemented. The browser laboratory simulates results; it does not run application tests. Gate evaluation checks supplied declarations, so the harness must authenticate producers, verify artifacts and diffs, enforce permissions, and protect policy. No command merges or deploys.
 
 The YAML format belongs to this project. Harness portability means a shared CLI/data contract and optional MCP interface, not automatic compatibility with every native plugin or workflow format.
 

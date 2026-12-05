@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../../../../"><title>Recorded data — runs/clsx-own-keys/attempt-1/proposal.json</title><link rel="stylesheet" href="/product-tokens.css"><link rel="stylesheet" href="/pilot-report.css"><link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/readable.css"><link rel="icon" href="/favicon.svg"></head><body class="artifact-view"><header class="artifact-bar"><a href="index.html">Back to execution report</a><span>lukeed/clsx</span></header><main><p class="report-type">RECORDED EVIDENCE</p><h1>Recorded data</h1><p class="artifact-location"><code>runs/clsx-own-keys/attempt-1/proposal.json</code></p><p class="note">Source revision 925494cf31bcd97d3337aacd34e659e80cae7fe2. This is a readable presentation of the retained file.</p><article class="readable-document"><dl class="readable-fields"><dt>Summary</dt><dd>Added an own-property check before reading object values, excluding inherited keys while supporting null-prototype objects and shadowed hasOwnProperty keys. Verification will be run by the controller.</dd><dt>Files</dt><dd><ul class="readable-list"><li><dl class="readable-fields"><dt>Path</dt><dd>src/index.js</dd><dt>Base Sha256</dt><dd><code>9fea240f9e2afd2d7066060af2577bb9f97c5e85346085823028016e6d9b55d5</code></dd><dt>Content</dt><dd>function toVal(mix) {
+	var k, y, str=&#39;&#39;;
+
+	if (typeof mix === &#39;string&#39; || typeof mix === &#39;number&#39;) {
+		str += mix;
+	} else if (typeof mix === &#39;object&#39;) {
+		if (Array.isArray(mix)) {
+			var len=mix.length;
+			for (k=0; k &lt; len; k++) {
+				if (mix[k]) {
+					if (y = toVal(mix[k])) {
+						str &amp;&amp; (str += &#39; &#39;);
+						str += y;
+					}
+				}
+			}
+		} else {
+			for (y in mix) {
+				if (Object.prototype.hasOwnProperty.call(mix, y) &amp;&amp; mix[y]) {
+					str &amp;&amp; (str += &#39; &#39;);
+					str += y;
+				}
+			}
+		}
+	}
+
+	return str;
+}
+
+export function clsx() {
+	var i=0, tmp, x, str=&#39;&#39;, len=arguments.length;
+	for (; i &lt; len; i++) {
+		if (tmp = arguments[i]) {
+			if (x = toVal(tmp)) {
+				str &amp;&amp; (str += &#39; &#39;);
+				str += x
+			}
+		}
+	}
+	return str;
+}
+
+export default clsx;
+</dd></dl></li></ul></dd></dl></article><section class="developer-download"><h2>Developer access</h2><a href="runs/clsx-own-keys/attempt-1/proposal.json" download>Download original JSON</a><details class="raw-data"><summary>Developer data · raw JSON</summary><pre>{
+  &quot;summary&quot;: &quot;Added an own-property check before reading object values, excluding inherited keys while supporting null-prototype objects and shadowed hasOwnProperty keys. Verification will be run by the controller.&quot;,
+  &quot;files&quot;: [
+    {
+      &quot;path&quot;: &quot;src/index.js&quot;,
+      &quot;baseSha256&quot;: &quot;9fea240f9e2afd2d7066060af2577bb9f97c5e85346085823028016e6d9b55d5&quot;,
+      &quot;content&quot;: &quot;function toVal(mix) {\r\n\tvar k, y, str=&#39;&#39;;\r\n\r\n\tif (typeof mix === &#39;string&#39; || typeof mix === &#39;number&#39;) {\r\n\t\tstr += mix;\r\n\t} else if (typeof mix === &#39;object&#39;) {\r\n\t\tif (Array.isArray(mix)) {\r\n\t\t\tvar len=mix.length;\r\n\t\t\tfor (k=0; k &lt; len; k++) {\r\n\t\t\t\tif (mix[k]) {\r\n\t\t\t\t\tif (y = toVal(mix[k])) {\r\n\t\t\t\t\t\tstr &amp;&amp; (str += &#39; &#39;);\r\n\t\t\t\t\t\tstr += y;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t} else {\r\n\t\t\tfor (y in mix) {\r\n\t\t\t\tif (Object.prototype.hasOwnProperty.call(mix, y) &amp;&amp; mix[y]) {\r\n\t\t\t\t\tstr &amp;&amp; (str += &#39; &#39;);\r\n\t\t\t\t\tstr += y;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\r\n\treturn str;\r\n}\r\n\r\nexport function clsx() {\r\n\tvar i=0, tmp, x, str=&#39;&#39;, len=arguments.length;\r\n\tfor (; i &lt; len; i++) {\r\n\t\tif (tmp = arguments[i]) {\r\n\t\t\tif (x = toVal(tmp)) {\r\n\t\t\t\tstr &amp;&amp; (str += &#39; &#39;);\r\n\t\t\t\tstr += x\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\treturn str;\r\n}\r\n\r\nexport default clsx;\r\n&quot;
+    }
+  ]
+}</pre></details></section></main></body></html>

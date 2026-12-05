@@ -24,3 +24,13 @@ Alternatively invoke `factory_discover`, `factory_draft`, `factory_validate`, an
 9. Run `garden` after corrections. Propose the smallest structural prevention with positive and negative fixtures, replay results, an owner, and a rollback path. Policy changes require review before adoption.
 
 No command in this plugin merges, deploys, authenticates reviewers, or installs repository permissions. Use the host's native protections. Show the decision trace and unresolved validation questions to the user.
+
+## Registered coding CLI execution
+
+When the user requests execution of the reviewed clsx own-key task, the workbench can coordinate Codex directly:
+
+```text
+node --import <workbench>/node_modules/tsx/dist/loader.mjs <workbench>/src/cli.ts run <workbench>/examples/clsx-own-keys.task.json --publish
+```
+
+This requires authenticated Codex and a working Podman engine with the Node image described in `docs/CLI-EXECUTION.md`. Codex returns a proposed replacement; the controller validates and applies it in an isolated checkout and runs independent container checks. `--publish` exposes retained local evidence in the workbench, not an external deployment. Exit 0 means technical checks passed with owner evidence still missing. Other repositories and arbitrary test commands require a reviewed verifier recipe; do not silently substitute them or bypass failed preflight checks. The MCP server does not expose this execution command.

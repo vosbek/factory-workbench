@@ -1,0 +1,67 @@
+version: 1
+id: clsx-own-keys
+name: Exclude inherited object keys
+purpose: Change clsx so object inputs contribute only their own enumerable keys
+  whose values are truthy. Ignore inherited enumerable keys. Preserve the
+  existing API, string/number handling, nested arrays, null-prototype objects,
+  and objects with an own hasOwnProperty key. Only src/index.js may change. No
+  dependencies or exported API changes.
+owner: repository-owner
+status: qualified
+evidenceRefs: []
+fence:
+  repositories:
+    - lukeed/clsx
+  allowedPathPrefixes:
+    - src/index.js
+  deniedPathPrefixes:
+    - .git/
+    - .github/
+    - package.json
+    - test/
+  maxFiles: 1
+  maxAttempts: 2
+  maxEvidenceAgeHours: 24
+  producers:
+    - factory-controller
+    - container-verifier
+  reviewers:
+    - repository-owner
+stages:
+  - id: intent
+    name: Capture intent
+    component: capture-intent
+    owner: factory-controller
+    instruction: Retain the requested behavior and acceptance recipe.
+    checks:
+      - intent
+  - id: impact
+    name: Map impact
+    component: analyze-impact
+    owner: factory-controller
+    instruction: Bind to the pinned source inventory; no comprehensive architecture claim.
+    checks:
+      - architecture
+  - id: implement
+    name: Implement within fence
+    component: implement
+    owner: codex
+    instruction: Validate proposed file replacements and syntax.
+    checks:
+      - static
+  - id: verify
+    name: Verify behavior
+    component: verify
+    owner: container-verifier
+    instruction: Run the controller-owned contract, unit and property verifier.
+    checks:
+      - unit
+      - contract
+      - property
+  - id: handoff
+    name: Owner review
+    component: human-review
+    owner: repository-owner
+    instruction: Require authenticated owner review in the integrating host.
+    checks:
+      - human

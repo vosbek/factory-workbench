@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "clsx-own-keys",
+  "title": "Exclude inherited object keys",
+  "repository": "lukeed/clsx",
+  "source": ".factory/sources/clsx",
+  "revision": "925494cf31bcd97d3337aacd34e659e80cae7fe2",
+  "instruction": "Change clsx so object inputs contribute only their own enumerable keys whose values are truthy. Ignore inherited enumerable keys. Preserve the existing API, string/number handling, nested arrays, null-prototype objects, and objects with an own hasOwnProperty key. Only src/index.js may change. No dependencies or exported API changes.",
+  "allowedFiles": ["src/index.js"],
+  "maxAttempts": 2,
+  "agentTimeoutSeconds": 240,
+  "verifier": "clsx-own-keys"
+}

@@ -1,0 +1,56 @@
+{
+  "engine": "podman",
+  "image": "58a96d9752cfedf3c4fcfcbe2dabbad725c147f7003caa9f7899a3f414ada3fc",
+  "network": "none",
+  "readOnly": true,
+  "probe": {
+    "writes": [
+      "EROFS",
+      "EROFS",
+      "EROFS"
+    ],
+    "externalInterfaces": 0
+  },
+  "command": {
+    "executable": "podman",
+    "args": [
+      "run",
+      "--name",
+      "factory-verify-81bdc627-58c6-486f-9e3f-b63105574dd6",
+      "--rm",
+      "--pull=never",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "64",
+      "--memory",
+      "256m",
+      "--cpus",
+      "1",
+      "--user",
+      "65534:65534",
+      "--mount",
+      "type=bind,source=C:\\devl\\workspace\\factories\\.factory\\sources\\clsx,target=/workspace,readonly",
+      "--mount",
+      "type=bind,source=C:\\devl\\workspace\\factories\\.factory\\verifiers\\run-pwM6nl,target=/verifier,readonly",
+      "--workdir",
+      "/workspace",
+      "58a96d9752cfedf3c4fcfcbe2dabbad725c147f7003caa9f7899a3f414ada3fc",
+      "node",
+      "-e",
+      "const fs=require('node:fs'),os=require('node:os');const writes=['/workspace/factory-probe.tmp','/verifier/factory-probe.tmp','/factory-probe.tmp'].map(p=>{try{fs.writeFileSync(p,'probe');return 'ALLOWED'}catch(e){return e.code}});console.log(JSON.stringify({writes,externalInterfaces:Object.values(os.networkInterfaces()).flat().filter(n=>!n.internal).length}));"
+    ],
+    "stdout": "{\"writes\":[\"EROFS\",\"EROFS\",\"EROFS\"],\"externalInterfaces\":0}\n",
+    "stderr": "",
+    "exitCode": 0,
+    "termination": "exited",
+    "durationMs": 710
+  },
+  "limitation": "Write and interface probes are not an exhaustive container security proof.",
+  "codexVersion": "codex-cli 0.157.0"
+}

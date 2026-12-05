@@ -39,6 +39,13 @@ for (const entry of await readdir(join(root, "pilots"), {
   for (const artifact of report.artifacts)
     if (sha256(await readFile(join(folder, artifact.path))) !== artifact.sha256)
       throw new Error(`Artifact changed: ${artifact.path}`);
+  if (report.execution) {
+    await writeArtifactPages(folder, report);
+    console.log(
+      `Verified CLI session ${entry.name}; retained its execution-specific report.`,
+    );
+    continue;
+  }
   const inputs: Run[] = await Promise.all(
     report.runs.flatMap((run) =>
       run.evaluations.map(async (_, index) =>

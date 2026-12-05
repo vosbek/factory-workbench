@@ -1,0 +1,639 @@
+{
+  "sessionId": "2026-12-05T09-54-04-611Z-1e37bb49",
+  "startedAt": "2026-12-05T09:54:04.611Z",
+  "finishedAt": "2026-12-05T09:54:24.232Z",
+  "repository": "lukeed/clsx",
+  "commit": "925494cf31bcd97d3337aacd34e659e80cae7fe2",
+  "sourceUrl": "https://github.com/lukeed/clsx/tree/925494cf31bcd97d3337aacd34e659e80cae7fe2",
+  "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+  "events": [
+    {
+      "runId": "clsx-own-keys",
+      "loop": "collection",
+      "stage": "collect",
+      "attempt": 0,
+      "type": "session.started",
+      "summary": "Started an actual coding CLI task",
+      "details": {
+        "provider": "codex",
+        "sourceCommit": "925494cf31bcd97d3337aacd34e659e80cae7fe2"
+      },
+      "sequence": 1,
+      "timestamp": "2026-12-05T09:54:04.620Z",
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "23b5bb1e855edb1466fe1157b066d1ddaf740eeda04ec1d1dd49fbca793f4c37"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "collection",
+      "stage": "verify",
+      "attempt": 0,
+      "type": "baseline.started",
+      "summary": "Started independent verification of unchanged source",
+      "details": {},
+      "sequence": 2,
+      "timestamp": "2026-12-05T09:54:04.960Z",
+      "previousHash": "23b5bb1e855edb1466fe1157b066d1ddaf740eeda04ec1d1dd49fbca793f4c37",
+      "hash": "ba399a26201d4bf4ef7bbf8153d48e47c95588a080578685c1a542d101a623cf"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "collection",
+      "stage": "verify",
+      "attempt": 0,
+      "type": "baseline.completed",
+      "summary": "Checked the new acceptance contract before agent changes",
+      "details": {
+        "passed": 10,
+        "failed": 2,
+        "artifact": "baseline.json"
+      },
+      "sequence": 3,
+      "timestamp": "2026-12-05T09:54:07.077Z",
+      "previousHash": "ba399a26201d4bf4ef7bbf8153d48e47c95588a080578685c1a542d101a623cf",
+      "hash": "8911cddec493fbca97ced8c249aa15f0862c84ebd3f22c8c47175a03bf889bb9"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "harness.started",
+      "summary": "Started codex proposal",
+      "details": {
+        "timeoutSeconds": 240
+      },
+      "sequence": 4,
+      "timestamp": "2026-12-05T09:54:07.214Z",
+      "previousHash": "8911cddec493fbca97ced8c249aa15f0862c84ebd3f22c8c47175a03bf889bb9",
+      "hash": "efed540e61eba0e3ed0f17f93a6d2fb9a6aec3e6021451f8f0f184663279c0b5"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "harness.completed",
+      "summary": "codex exited",
+      "details": {
+        "exitCode": 0,
+        "termination": "exited",
+        "artifact": "harness/attempt-1/command.json"
+      },
+      "sequence": 5,
+      "timestamp": "2026-12-05T09:54:21.933Z",
+      "previousHash": "efed540e61eba0e3ed0f17f93a6d2fb9a6aec3e6021451f8f0f184663279c0b5",
+      "hash": "12abd1824bdcc18ac2aa07e6f36243df0785817ba1159c830e00435b44ecf9d0"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "harness.provider-event",
+      "summary": "codex: thread.started",
+      "details": {
+        "native": {
+          "type": "thread.started",
+          "thread_id": "01a245a0-10f2-71b1-a160-db16af7fd2ec"
+        },
+        "capturedAfterProcessExit": true
+      },
+      "sequence": 6,
+      "timestamp": "2026-12-05T09:54:21.934Z",
+      "previousHash": "12abd1824bdcc18ac2aa07e6f36243df0785817ba1159c830e00435b44ecf9d0",
+      "hash": "eec2a18d4abe6ac5fefd1640bbbed629c8b9937a427bf33c0f5a9fd78ca538ab"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "harness.provider-event",
+      "summary": "codex: item.completed",
+      "details": {
+        "native": {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\\Users\\vcgoa\\.codex\\config.toml."
+          }
+        },
+        "capturedAfterProcessExit": true
+      },
+      "sequence": 7,
+      "timestamp": "2026-12-05T09:54:21.935Z",
+      "previousHash": "eec2a18d4abe6ac5fefd1640bbbed629c8b9937a427bf33c0f5a9fd78ca538ab",
+      "hash": "432be43734446fe2a47d126db42dc1d597203e9f0bf316dd7cb101b5931e8d7b"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "harness.provider-event",
+      "summary": "codex: turn.started",
+      "details": {
+        "native": {
+          "type": "turn.started"
+        },
+        "capturedAfterProcessExit": true
+      },
+      "sequence": 8,
+      "timestamp": "2026-12-05T09:54:21.935Z",
+      "previousHash": "432be43734446fe2a47d126db42dc1d597203e9f0bf316dd7cb101b5931e8d7b",
+      "hash": "b730d8f0a8213c0552b70ff3ed105d3d8a3a8984fba528817e8d17ee5240fc45"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "harness.provider-event",
+      "summary": "codex: item.completed",
+      "details": {
+        "native": {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"summary\":\"Added an own-property check before reading object values, excluding inherited keys while supporting null-prototype objects and shadowed hasOwnProperty keys. Verification will be run by the controller.\",\"files\":[{\"path\":\"src/index.js\",\"baseSha256\":\"9fea240f9e2afd2d7066060af2577bb9f97c5e85346085823028016e6d9b55d5\",\"content\":\"function toVal(mix) {\\r\\n\\tvar k, y, str='';\\r\\n\\r\\n\\tif (typeof mix === 'string' || typeof mix === 'number') {\\r\\n\\t\\tstr += mix;\\r\\n\\t} else if (typeof mix === 'object') {\\r\\n\\t\\tif (Array.isArray(mix)) {\\r\\n\\t\\t\\tvar len=mix.length;\\r\\n\\t\\t\\tfor (k=0; k < len; k++) {\\r\\n\\t\\t\\t\\tif (mix[k]) {\\r\\n\\t\\t\\t\\t\\tif (y = toVal(mix[k])) {\\r\\n\\t\\t\\t\\t\\t\\tstr && (str += ' ');\\r\\n\\t\\t\\t\\t\\t\\tstr += y;\\r\\n\\t\\t\\t\\t\\t}\\r\\n\\t\\t\\t\\t}\\r\\n\\t\\t\\t}\\r\\n\\t\\t} else {\\r\\n\\t\\t\\tfor (y in mix) {\\r\\n\\t\\t\\t\\tif (Object.prototype.hasOwnProperty.call(mix, y) && mix[y]) {\\r\\n\\t\\t\\t\\t\\tstr && (str += ' ');\\r\\n\\t\\t\\t\\t\\tstr += y;\\r\\n\\t\\t\\t\\t}\\r\\n\\t\\t\\t}\\r\\n\\t\\t}\\r\\n\\t}\\r\\n\\r\\n\\treturn str;\\r\\n}\\r\\n\\r\\nexport function clsx() {\\r\\n\\tvar i=0, tmp, x, str='', len=arguments.length;\\r\\n\\tfor (; i < len; i++) {\\r\\n\\t\\tif (tmp = arguments[i]) {\\r\\n\\t\\t\\tif (x = toVal(tmp)) {\\r\\n\\t\\t\\t\\tstr && (str += ' ');\\r\\n\\t\\t\\t\\tstr += x\\r\\n\\t\\t\\t}\\r\\n\\t\\t}\\r\\n\\t}\\r\\n\\treturn str;\\r\\n}\\r\\n\\r\\nexport default clsx;\\r\\n\"}]}"
+          }
+        },
+        "capturedAfterProcessExit": true
+      },
+      "sequence": 9,
+      "timestamp": "2026-12-05T09:54:21.936Z",
+      "previousHash": "b730d8f0a8213c0552b70ff3ed105d3d8a3a8984fba528817e8d17ee5240fc45",
+      "hash": "3656142aba1d4a388e08eca9f08a2b7a6a7904994db324d1036382380caccc5c"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "harness.provider-event",
+      "summary": "codex: turn.completed",
+      "details": {
+        "native": {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 14636,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 528,
+            "reasoning_output_tokens": 13
+          }
+        },
+        "capturedAfterProcessExit": true
+      },
+      "sequence": 10,
+      "timestamp": "2026-12-05T09:54:21.936Z",
+      "previousHash": "3656142aba1d4a388e08eca9f08a2b7a6a7904994db324d1036382380caccc5c",
+      "hash": "28f5b5dd9f7d77f186eda32fb171bf65cc9e70d5acba71d975ebee17ca6700b6"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "implement",
+      "attempt": 1,
+      "type": "proposal.applied",
+      "summary": "Applied a validated proposal to an isolated checkout",
+      "details": {
+        "changedFiles": [
+          "src/index.js"
+        ],
+        "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb",
+        "artifact": "runs/clsx-own-keys/attempt-1/change.patch"
+      },
+      "sequence": 11,
+      "timestamp": "2026-12-05T09:54:22.012Z",
+      "previousHash": "28f5b5dd9f7d77f186eda32fb171bf65cc9e70d5acba71d975ebee17ca6700b6",
+      "hash": "4c63cba7b872877a2dd6f58d1025a763670aa904a8ccec81af9e6e1de84b565c"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "verify",
+      "attempt": 1,
+      "type": "verification.started",
+      "summary": "Started independent container verification",
+      "details": {},
+      "sequence": 12,
+      "timestamp": "2026-12-05T09:54:22.012Z",
+      "previousHash": "4c63cba7b872877a2dd6f58d1025a763670aa904a8ccec81af9e6e1de84b565c",
+      "hash": "b55710ec98861489c357124de04d9d891c1a150754c7b0059779d7ff7ae6df50"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "verify",
+      "attempt": 1,
+      "type": "verification.completed",
+      "summary": "Recorded independent verification and gate evaluation",
+      "details": {
+        "passed": 12,
+        "failed": 0,
+        "artifact": "runs/clsx-own-keys/attempt-1/evaluation.json",
+        "revision": "6d5c0ff5c35569146f1b354274ee6de73b329a8fc479229455b2bd2cd06fc5eb"
+      },
+      "sequence": 13,
+      "timestamp": "2026-12-05T09:54:24.224Z",
+      "previousHash": "b55710ec98861489c357124de04d9d891c1a150754c7b0059779d7ff7ae6df50",
+      "hash": "5d1dff6145d81171f9c09aef981a7198721f4a1e74b068f0ae52328cceec4516"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "handoff",
+      "attempt": 1,
+      "type": "owner.pending",
+      "summary": "Technical checks passed; owner evidence is still required",
+      "details": {},
+      "sequence": 14,
+      "timestamp": "2026-12-05T09:54:24.224Z",
+      "previousHash": "5d1dff6145d81171f9c09aef981a7198721f4a1e74b068f0ae52328cceec4516",
+      "hash": "7fe6a14c55f3c112770b3f6af5124f6a865c11eda25149e6ddc907218c963661"
+    },
+    {
+      "runId": "clsx-own-keys",
+      "loop": "delivery",
+      "stage": "handoff",
+      "attempt": 1,
+      "type": "session.completed",
+      "summary": "Factory controller stopped",
+      "details": {
+        "status": "awaiting-owner",
+        "reason": ""
+      },
+      "sequence": 15,
+      "timestamp": "2026-12-05T09:54:24.225Z",
+      "previousHash": "7fe6a14c55f3c112770b3f6af5124f6a865c11eda25149e6ddc907218c963661",
+      "hash": "70c8a2d89c125a1c2d99117085bf80a1cbbea1b1cf87e2eac1dcfed31d9f3713"
+    }
+  ],
+  "runs": [
+    {
+      "id": "clsx-own-keys",
+      "name": "Exclude inherited object keys",
+      "exercise": "Change clsx so object inputs contribute only their own enumerable keys whose values are truthy. Ignore inherited enumerable keys. Preserve the existing API, string/number handling, nested arrays, null-prototype objects, and objects with an own hasOwnProperty key. Only src/index.js may change. No dependencies or exported API changes.",
+      "attempts": 1,
+      "outcome": "awaiting-owner",
+      "evaluations": [
+        {
+          "status": "blocked",
+          "factoryDigest": "346b3befa1da60cad6ef2dba97258d901a8e41d3754cb687e89209f4d9505b7a",
+          "runId": "clsx-own-keys-1",
+          "evaluatedAt": "2026-12-05T09:54:24.220Z",
+          "fence": [
+            {
+              "id": "qualification",
+              "status": "pass",
+              "reason": "Factory is marked qualified; authority must be checked by the host.",
+              "evidenceIds": []
+            },
+            {
+              "id": "policy-binding",
+              "status": "pass",
+              "reason": "Evidence and run must refer to the current factory digest.",
+              "evidenceIds": []
+            },
+            {
+              "id": "repository",
+              "status": "pass",
+              "reason": "Repository scope: lukeed/clsx",
+              "evidenceIds": []
+            },
+            {
+              "id": "paths",
+              "status": "pass",
+              "reason": "All declared paths are inside the allowed boundary.",
+              "evidenceIds": []
+            },
+            {
+              "id": "file-limit",
+              "status": "pass",
+              "reason": "1 changed files; limit 1.",
+              "evidenceIds": []
+            },
+            {
+              "id": "attempt-limit",
+              "status": "pass",
+              "reason": "Attempt 1; limit 2.",
+              "evidenceIds": []
+            }
+          ],
+          "stages": [
+            {
+              "id": "intent",
+              "name": "Capture intent",
+              "status": "pass",
+              "checks": [
+                {
+                  "id": "intent",
+                  "status": "pass",
+                  "reason": "Passing reported result, bound to the revision and factory.",
+                  "evidenceIds": [
+                    "clsx-own-keys-1-intent"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "impact",
+              "name": "Map impact",
+              "status": "pass",
+              "checks": [
+                {
+                  "id": "architecture",
+                  "status": "pass",
+                  "reason": "Passing reported result, bound to the revision and factory.",
+                  "evidenceIds": [
+                    "clsx-own-keys-1-architecture"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "implement",
+              "name": "Implement within fence",
+              "status": "pass",
+              "checks": [
+                {
+                  "id": "static",
+                  "status": "pass",
+                  "reason": "Passing reported result, bound to the revision and factory.",
+                  "evidenceIds": [
+                    "clsx-own-keys-1-static"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "verify",
+              "name": "Verify behavior",
+              "status": "pass",
+              "checks": [
+                {
+                  "id": "unit",
+                  "status": "pass",
+                  "reason": "Passing reported result, bound to the revision and factory.",
+                  "evidenceIds": [
+                    "clsx-own-keys-1-unit"
+                  ]
+                },
+                {
+                  "id": "contract",
+                  "status": "pass",
+                  "reason": "Passing reported result, bound to the revision and factory.",
+                  "evidenceIds": [
+                    "clsx-own-keys-1-contract"
+                  ]
+                },
+                {
+                  "id": "property",
+                  "status": "pass",
+                  "reason": "Passing reported result, bound to the revision and factory.",
+                  "evidenceIds": [
+                    "clsx-own-keys-1-property"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "handoff",
+              "name": "Owner review",
+              "status": "blocked",
+              "checks": [
+                {
+                  "id": "human",
+                  "status": "blocked",
+                  "reason": "Missing human evidence for Owner review.",
+                  "evidenceIds": []
+                }
+              ]
+            }
+          ],
+          "nextStage": "handoff",
+          "limitations": [
+            "Reported evidence is not authenticated or fetched by this evaluator.",
+            "The host must attest producers, verify artifact hashes, and enforce permissions and branch protection.",
+            "A passing evaluation does not merge, deploy, or prove business correctness."
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "runId": "clsx-own-keys",
+          "attempt": 1,
+          "kind": "static",
+          "exitCode": 0,
+          "durationMs": 754,
+          "artifact": "runs/clsx-own-keys/attempt-1/syntax.json"
+        },
+        {
+          "runId": "clsx-own-keys",
+          "attempt": 1,
+          "kind": "behavior",
+          "exitCode": 0,
+          "durationMs": 752,
+          "artifact": "runs/clsx-own-keys/attempt-1/behavior.json",
+          "tests": [
+            {
+              "name": "named and default exports agree",
+              "kind": "unit",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "empty input produces an empty string",
+              "kind": "unit",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "strings preserve order and spacing",
+              "kind": "unit",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "falsy scalar arguments are discarded",
+              "kind": "unit",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "objects include only truthy keys",
+              "kind": "unit",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "nested arrays flatten in order",
+              "kind": "unit",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "mixed inputs obey the documented API",
+              "kind": "contract",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "conditional class composition across 256 flag combinations",
+              "kind": "property",
+              "passed": true,
+              "examples": 256
+            },
+            {
+              "name": "nesting and falsy insertion preserve 64 class sequences",
+              "kind": "property",
+              "passed": true,
+              "examples": 64
+            },
+            {
+              "name": "inherited enumerable keys are excluded",
+              "kind": "contract",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "null prototypes and shadowed hasOwnProperty work",
+              "kind": "unit",
+              "passed": true,
+              "examples": 1
+            },
+            {
+              "name": "prototype isolation across 256 combinations",
+              "kind": "property",
+              "passed": true,
+              "examples": 256
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "events": 15,
+    "head": "70c8a2d89c125a1c2d99117085bf80a1cbbea1b1cf87e2eac1dcfed31d9f3713"
+  },
+  "artifacts": [
+    {
+      "path": "task.json",
+      "sha256": "e7f3e92178d46015693255e3dce44af871881a1a0b26e4be993533e0c457a517",
+      "bytes": 694
+    },
+    {
+      "path": "verifier/harness-verifier.mjs",
+      "sha256": "dfa25f54d43bac04d578eae3532825ab2eb037dce61ca509767f136cc86d83ce",
+      "bytes": 3784
+    },
+    {
+      "path": "isolation.json",
+      "sha256": "3f1a71b9ca6275f563e846a0accc9e90f933b9d226b8acc4779591b697c1e503",
+      "bytes": 1800
+    },
+    {
+      "path": "factory.yaml",
+      "sha256": "22cb4140454a6eaed0374e51956bc2f0c5ad4c9f689a10ef2d59c3999c36a282",
+      "bytes": 1835
+    },
+    {
+      "path": "source-inventory.json",
+      "sha256": "69afb1f0db79278540753e84a00e4e5c913ce82c3efd2b381ed21da036c781e2",
+      "bytes": 2653
+    },
+    {
+      "path": "source/src/index.js",
+      "sha256": "9fea240f9e2afd2d7066060af2577bb9f97c5e85346085823028016e6d9b55d5",
+      "bytes": 748
+    },
+    {
+      "path": "source-license.txt",
+      "sha256": "bd3d45c67c661b5a4caca3187d6d09722a5065869a6896c26ed50e06f0f0b3c3",
+      "bytes": 1113
+    },
+    {
+      "path": "baseline.json",
+      "sha256": "2e7132782a1c613735251818511ddf5d6911deceecb9c172e41ee79fb0cdaea6",
+      "bytes": 6632
+    },
+    {
+      "path": "harness/attempt-1/command.json",
+      "sha256": "c7331f2c24e2a7e99351fd0653eb7362de277de3d725d384219506517e7ae75c",
+      "bytes": 3927
+    },
+    {
+      "path": "harness/attempt-1/prompt.txt",
+      "sha256": "e3119021330f6f1df15967a96d17fa550567c614711418a3551b8ea727a5535e",
+      "bytes": 3640
+    },
+    {
+      "path": "harness/attempt-1/proposal.json",
+      "sha256": "202ddf442390fff612bbf3020837a25ce31ca894f9dc1668d59c8915b9d87529",
+      "bytes": 1321
+    },
+    {
+      "path": "harness/attempt-1/proposal.schema.json",
+      "sha256": "26c2dd22ad27bf789d03ba9c449a6ff262124d232bb91454d61b8dd218c33894",
+      "bytes": 342
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/proposal.json",
+      "sha256": "849d02b722b78d532791d4cf3d7db088021bbc96e87938a9155e8d5aae14b771",
+      "bytes": 1368
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/inventory.json",
+      "sha256": "4fcbc3ef250cfb4d82ea78e660efc9b84decc26dc76a332958e6e60879b049bb",
+      "bytes": 2653
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/change.patch",
+      "sha256": "1bcc785e29ecc72e350b069048c379858229d7aa693de0ca7ba7b661590a5001",
+      "bytes": 324
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/files/src/index.js",
+      "sha256": "92851698e6045ab8a4693eabe71930fb24669042fa19b9c9748fb8997819682f",
+      "bytes": 796
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/syntax.json",
+      "sha256": "cdb8d4d48584b33817ac83c86239bed466b812730f8f8b57a112ad1ddb979df8",
+      "bytes": 957
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/behavior.json",
+      "sha256": "e946c41a444cd22c23d283b69b34dfb756e184931711260b1fa86e669f87ad1a",
+      "bytes": 3188
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/run.json",
+      "sha256": "c952efb785b30a4274b7f502f49ba2af789e334569ed268376d08dbc0cfe1dda",
+      "bytes": 4070
+    },
+    {
+      "path": "runs/clsx-own-keys/attempt-1/evaluation.json",
+      "sha256": "2ca7a1860fbb34bd16247db6f2ae565ad26e749deaff361d203a42eefd987614",
+      "bytes": 3616
+    },
+    {
+      "path": "events.jsonl",
+      "sha256": "ceda3e11449031bdd7963b0b7dd2fa63834bc6a93aef4fdc906503040e2b876b",
+      "bytes": 8556
+    }
+  ],
+  "execution": {
+    "invocations": 1,
+    "mode": "coding-cli",
+    "provider": "codex",
+    "status": "awaiting-owner",
+    "reason": "",
+    "baseline": "baseline.json"
+  }
+}

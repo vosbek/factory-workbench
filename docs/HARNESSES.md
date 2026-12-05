@@ -2,6 +2,10 @@
 
 The factory YAML is this project's format. It is not a native Warp blueprint, Claude plugin manifest, or Devin workflow. The deterministic core is shared by the browser, CLI, and MCP server. Keep policy and source evidence under version control.
 
+## Coding-agent execution
+
+Codex CLI now has a real proposal adapter, separate from the MCP tools used by an external harness. `factory run` coordinates a bounded task, validates and applies proposed replacements, runs controller-owned verification in Podman, and stops for owner review. See [actual CLI execution](CLI-EXECUTION.md). Claude Code, OpenCode and Copilot execution adapters remain future work. Their integration notes below describe skills/MCP consumption, not tested autonomous execution.
+
 ## Portable CLI
 
 Install Node 22.12+ and run `npm ci` in this checkout. From this directory:

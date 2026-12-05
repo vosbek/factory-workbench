@@ -1,17 +1,34 @@
-﻿{
-    "date":  "2026-12-04",
-    "coreAndIntegrationTests":  66,
-    "browserTests":  5,
-    "mutationTarget":  "src/core/factory.ts",
-    "mutationScore":  94.39,
-    "mutants":  303,
-    "killed":  286,
-    "survived":  16,
-    "uncovered":  1,
-    "build":  "passed",
-    "dependencyAudit":  "0 known vulnerabilities",
-    "archviz":  {
-                    "errors":  0,
-                    "warnings":  4
-                }
+{
+  "date": "2026-12-05",
+  "coreAndIntegrationTests": 105,
+  "browserTests": 14,
+  "mutationTarget": "src/core/factory.ts",
+  "mutationScore": 94.39,
+  "mutants": 303,
+  "killed": 286,
+  "survived": 16,
+  "uncovered": 1,
+  "build": "passed",
+  "dependencyAudit": "0 known vulnerabilities",
+  "archviz": {
+    "errors": 0,
+    "warnings": 4
+  },
+  "codingCli": {
+    "provider": "Codex 0.157.0",
+    "engine": "Podman 5.8.1",
+    "liveSessions": 3,
+    "baselineBehavioralGroups": {
+      "passed": 10,
+      "failed": 2
+    },
+    "candidateBehavioralGroups": {
+      "passed": 12,
+      "failed": 0
+    },
+    "syntax": "passed",
+    "outcome": "awaiting-owner",
+    "liveAgentRetries": 0,
+    "repairLoop": "verified using deterministic test adapters"
+  }
 }

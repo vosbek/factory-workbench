@@ -1,0 +1,164 @@
+{
+  "syntax": {
+    "executable": "podman",
+    "args": [
+      "run",
+      "--name",
+      "factory-verify-7b983182-b450-433f-ae8b-4bb3579827cc",
+      "--rm",
+      "--pull=never",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "64",
+      "--memory",
+      "256m",
+      "--cpus",
+      "1",
+      "--user",
+      "65534:65534",
+      "--mount",
+      "type=bind,source=C:\\devl\\workspace\\factories\\.factory\\harness-runs\\2026-12-05T09-54-04-611Z-1e37bb49\\baseline,target=/workspace,readonly",
+      "--mount",
+      "type=bind,source=C:\\devl\\workspace\\factories\\.factory\\verifiers\\run-fFvcZ9,target=/verifier,readonly",
+      "--workdir",
+      "/workspace",
+      "58a96d9752cfedf3c4fcfcbe2dabbad725c147f7003caa9f7899a3f414ada3fc",
+      "node",
+      "--check",
+      "/workspace/src/index.js"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exitCode": 0,
+    "termination": "exited",
+    "durationMs": 719
+  },
+  "behavior": {
+    "executable": "podman",
+    "args": [
+      "run",
+      "--name",
+      "factory-verify-5c5f5c5d-c13b-40ab-b440-c100602577ef",
+      "--rm",
+      "--pull=never",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "64",
+      "--memory",
+      "256m",
+      "--cpus",
+      "1",
+      "--user",
+      "65534:65534",
+      "--mount",
+      "type=bind,source=C:\\devl\\workspace\\factories\\.factory\\harness-runs\\2026-12-05T09-54-04-611Z-1e37bb49\\baseline,target=/workspace,readonly",
+      "--mount",
+      "type=bind,source=C:\\devl\\workspace\\factories\\.factory\\verifiers\\run-fFvcZ9,target=/verifier,readonly",
+      "--workdir",
+      "/workspace",
+      "58a96d9752cfedf3c4fcfcbe2dabbad725c147f7003caa9f7899a3f414ada3fc",
+      "node",
+      "--experimental-vm-modules",
+      "/verifier/harness-verifier.mjs",
+      "/workspace/src/index.js"
+    ],
+    "stdout": "{\n  \"suite\": \"Factory own-key acceptance checks (not the upstream full suite)\",\n  \"cases\": [\n    {\n      \"name\": \"named and default exports agree\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"empty input produces an empty string\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"strings preserve order and spacing\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"falsy scalar arguments are discarded\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"objects include only truthy keys\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"nested arrays flatten in order\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"mixed inputs obey the documented API\",\n      \"kind\": \"contract\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"conditional class composition across 256 flag combinations\",\n      \"kind\": \"property\",\n      \"passed\": true,\n      \"examples\": 256\n    },\n    {\n      \"name\": \"nesting and falsy insertion preserve 64 class sequences\",\n      \"kind\": \"property\",\n      \"passed\": true,\n      \"examples\": 64\n    },\n    {\n      \"name\": \"inherited enumerable keys are excluded\",\n      \"kind\": \"contract\",\n      \"passed\": false,\n      \"examples\": 1,\n      \"error\": \"Expected values to be strictly equal:\\n+ actual - expected\\n\\n+ 'own inherited'\\n- 'own'\\n      ^\\n\"\n    },\n    {\n      \"name\": \"null prototypes and shadowed hasOwnProperty work\",\n      \"kind\": \"unit\",\n      \"passed\": true,\n      \"examples\": 1\n    },\n    {\n      \"name\": \"prototype isolation across 256 combinations\",\n      \"kind\": \"property\",\n      \"passed\": false,\n      \"examples\": 256,\n      \"error\": \"mask=0\\n\\n'inherited' !== ''\\n\"\n    }\n  ],\n  \"passed\": 10,\n  \"failed\": 2\n}\n",
+    "stderr": "(node:1) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+    "exitCode": 1,
+    "termination": "exited",
+    "durationMs": 691
+  },
+  "suite": {
+    "suite": "Factory own-key acceptance checks (not the upstream full suite)",
+    "cases": [
+      {
+        "name": "named and default exports agree",
+        "kind": "unit",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "empty input produces an empty string",
+        "kind": "unit",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "strings preserve order and spacing",
+        "kind": "unit",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "falsy scalar arguments are discarded",
+        "kind": "unit",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "objects include only truthy keys",
+        "kind": "unit",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "nested arrays flatten in order",
+        "kind": "unit",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "mixed inputs obey the documented API",
+        "kind": "contract",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "conditional class composition across 256 flag combinations",
+        "kind": "property",
+        "passed": true,
+        "examples": 256
+      },
+      {
+        "name": "nesting and falsy insertion preserve 64 class sequences",
+        "kind": "property",
+        "passed": true,
+        "examples": 64
+      },
+      {
+        "name": "inherited enumerable keys are excluded",
+        "kind": "contract",
+        "passed": false,
+        "examples": 1,
+        "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'own inherited'\n- 'own'\n      ^\n"
+      },
+      {
+        "name": "null prototypes and shadowed hasOwnProperty work",
+        "kind": "unit",
+        "passed": true,
+        "examples": 1
+      },
+      {
+        "name": "prototype isolation across 256 combinations",
+        "kind": "property",
+        "passed": false,
+        "examples": 256,
+        "error": "mask=0\n\n'inherited' !== ''\n"
+      }
+    ],
+    "passed": 10,
+    "failed": 2
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/src/index.js b/src/index.js
+index c1f53ca..2dc6380 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -16,7 +16,7 @@ function toVal(mix) {
+ 			}
+ 		} else {
+ 			for (y in mix) {
+-				if (mix[y]) {
++				if (Object.prototype.hasOwnProperty.call(mix, y) && mix[y]) {
+ 					str && (str += ' ');
+ 					str += y;
+ 				}

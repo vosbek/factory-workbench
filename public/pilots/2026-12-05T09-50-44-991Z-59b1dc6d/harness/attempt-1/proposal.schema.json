@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["summary","files"],"properties":{"summary":{"type":"string"},"files":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["path","baseSha256","content"],"properties":{"path":{"type":"string"},"baseSha256":{"type":"string"},"content":{"type":"string"}}}}}}

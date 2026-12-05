@@ -1,0 +1,10 @@
+{
+  "summary": "Added an own-property check to exclude inherited enumerable keys while preserving null-prototype objects and shadowed hasOwnProperty keys.",
+  "files": [
+    {
+      "path": "src/index.js",
+      "baseSha256": "9fea240f9e2afd2d7066060af2577bb9f97c5e85346085823028016e6d9b55d5",
+      "content": "function toVal(mix) {\r\n\tvar k, y, str='';\r\n\r\n\tif (typeof mix === 'string' || typeof mix === 'number') {\r\n\t\tstr += mix;\r\n\t} else if (typeof mix === 'object') {\r\n\t\tif (Array.isArray(mix)) {\r\n\t\t\tvar len=mix.length;\r\n\t\t\tfor (k=0; k < len; k++) {\r\n\t\t\t\tif (mix[k]) {\r\n\t\t\t\t\tif (y = toVal(mix[k])) {\r\n\t\t\t\t\t\tstr && (str += ' ');\r\n\t\t\t\t\t\tstr += y;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t} else {\r\n\t\t\tfor (y in mix) {\r\n\t\t\t\tif (Object.prototype.hasOwnProperty.call(mix, y) && mix[y]) {\r\n\t\t\t\t\tstr && (str += ' ');\r\n\t\t\t\t\tstr += y;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\r\n\treturn str;\r\n}\r\n\r\nexport function clsx() {\r\n\tvar i=0, tmp, x, str='', len=arguments.length;\r\n\tfor (; i < len; i++) {\r\n\t\tif (tmp = arguments[i]) {\r\n\t\t\tif (x = toVal(tmp)) {\r\n\t\t\t\tstr && (str += ' ');\r\n\t\t\t\tstr += x\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\treturn str;\r\n}\r\n\r\nexport default clsx;\r\n"
+    }
+  ]
+}

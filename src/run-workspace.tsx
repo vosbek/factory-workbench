@@ -58,6 +58,7 @@ const statusLabels: Record<string, string> = {
   unsupported: "Unsupported",
   "awaiting-owner": "Owner review",
   "fence-blocked": "Scope rejected",
+  "verification-failed": "Verification failed",
 };
 function Status({ value, label }: { value: string; label?: string }) {
   const Icon =
@@ -88,7 +89,13 @@ async function response(url: string) {
   return r;
 }
 async function load(): Promise<Bundle> {
-  const latest = await (await response("/pilot-latest.json")).json();
+  const latest = await (
+    await response(
+      new URLSearchParams(location.search).get("source") === "agent"
+        ? "/agent-latest.json"
+        : "/pilot-latest.json",
+    )
+  ).json();
   if (!/^[a-zA-Z0-9-]+$/.test(latest.sessionId))
     throw new Error("Invalid session identifier.");
   const base = `/pilots/${latest.sessionId}/`;
@@ -108,10 +115,26 @@ async function load(): Promise<Bundle> {
       ),
     ),
   );
+  if (!report.runs.length)
+    throw new Error(
+      report.execution?.reason ||
+        "Session has no completed verification attempts.",
+    );
   const transitions = await buildTransitions(factory, report, inputs);
   return { report, factory, inputs, transitions, base };
 }
 function Readable({ value }: { value: unknown }) {
+  if (typeof value === "string")
+    return (
+      <pre
+        className="run-artifact-text"
+        tabIndex={0}
+        role="region"
+        aria-label="Artifact contents"
+      >
+        {value}
+      </pre>
+    );
   return (
     <div
       className="run-readable"
@@ -159,6 +182,8 @@ function App() {
       attempt: String(next.attempt),
       tab: next.tab,
     });
+    if (new URLSearchParams(location.search).get("source") === "agent")
+      q.set("source", "agent");
     if (next.stage !== "all") q.set("stage", next.stage);
     history.pushState(null, "", `${location.pathname}?${q}`);
   }
@@ -203,7 +228,7 @@ function App() {
       if (!mobile.matches || event.key !== "Tab") return;
       const items = [
         ...document.querySelectorAll<HTMLElement>(
-          ".run-inspector button, .run-inspector a[href], .run-inspector summary",
+          ".run-inspector button, .run-inspector a[href], .run-inspector summary, .run-inspector [tabindex='0']",
         ),
       ].filter((el) => el.getClientRects().length);
       const first = items[0],
@@ -391,7 +416,25 @@ function App() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </label>
-        <div className="run-list-label">PUBLIC REPOSITORY PILOT</div>
+        <div className="run-source-switch">
+          <a
+            href="/pilot.html"
+            aria-current={!report.execution ? "page" : undefined}
+          >
+            Scripted pilot
+          </a>
+          <a
+            href="/pilot.html?source=agent"
+            aria-current={report.execution ? "page" : undefined}
+          >
+            Coding CLI
+          </a>
+        </div>
+        <div className="run-list-label">
+          {report.execution
+            ? `${report.execution.provider.toUpperCase()} / RECORDED EXECUTION`
+            : "PUBLIC REPOSITORY PILOT"}
+        </div>
         <nav aria-label="Recorded runs">
           {shownRuns.map((r) => (
             <button
@@ -424,7 +467,11 @@ function App() {
           <Shield size={16} aria-hidden="true" />
           <div>
             <strong>Recorded local execution</strong>
-            <p>Controlled exercises. Review only.</p>
+            <p>
+              {report.execution
+                ? "Actual coding CLI. Review only."
+                : "Controlled exercises. Review only."}
+            </p>
             <a href="/">
               Discovery & factory design{" "}
               <ArrowRight size={12} aria-hidden="true" />
@@ -456,6 +503,14 @@ function App() {
             />
           </div>
           <p>{run.exercise}</p>
+          {report.execution && report.execution.status !== "awaiting-owner" && (
+            <p role="status" className="run-session-stop">
+              Controller {report.execution.status} after{" "}
+              {report.execution.invocations ?? run.attempts} CLI invocations.
+              The last completed gate evaluation is shown below.{" "}
+              {report.execution.reason}
+            </p>
+          )}
         </div>
         <section className="run-route" aria-label="Attempt history">
           <div className="run-section-bar">
@@ -692,8 +747,8 @@ function App() {
                 </div>
               )}
               <p className="run-footnote">
-                Purpose-written pilot checks. The upstream full suite was not
-                run. Counts describe check groups, not individual property
+                Controller-owned acceptance checks. The upstream full suite was
+                not run. Counts describe check groups, not individual property
                 examples.
               </p>
             </>
@@ -978,6 +1033,33 @@ function App() {
                 </button>
               </dd>
             </dl>
+            {report.execution && (
+              <div className="run-agent-evidence">
+                <h4>Execution evidence</h4>
+                {[
+                  ["Baseline verification", "baseline.json"],
+                  [
+                    "Codex proposal",
+                    `runs/${run.id}/attempt-${attempt}/proposal.json`,
+                  ],
+                  [
+                    "Change diff",
+                    `runs/${run.id}/attempt-${attempt}/change.patch`,
+                  ],
+                  ["CLI transcript", `harness/attempt-${attempt}/command.json`],
+                  ["Container isolation", "isolation.json"],
+                ]
+                  .filter(([, path]) =>
+                    report.artifacts.some((a) => a.path === path),
+                  )
+                  .map(([label, path]) => (
+                    <button key={path} onClick={() => inspectArtifact(path)}>
+                      {label}
+                      <ChevronRight size={12} />
+                    </button>
+                  ))}
+              </div>
+            )}
             <h4>Proposed files</h4>
             <ul className="run-file-list">
               {input.changedFiles.map((p) => (

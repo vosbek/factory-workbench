@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { readFile, mkdir, writeFile, mkdtemp } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { demoCorpus, demoRun, demoTime } from "./core/demo";
 import { discover, assess, garden } from "./core/discovery";
@@ -13,6 +13,12 @@ import { exportBundle, landscape } from "./core/export";
 import { RunSchema, safePath } from "./core/schema";
 import { scanRepository } from "./scan";
 import { stringify } from "yaml";
+import { CodexAdapter } from "./harness/codex";
+import { ContainerVerifier } from "./harness/container";
+import { command as runCommand, requireSuccess } from "./harness/process";
+import { runFactoryTask } from "./harness/runner";
+import { TaskSchema } from "./harness/contracts";
+import { sha256 } from "./pilot/journal";
 
 const [command, ...args] = process.argv.slice(2);
 const read = (path: string) => {
@@ -24,7 +30,77 @@ const out = (value: unknown) =>
     typeof value === "string" ? value : JSON.stringify(value, null, 2) + "\n",
   );
 try {
-  if (command === "demo") {
+  if (command === "run") {
+    if (args.slice(1).some((arg) => arg !== "--publish"))
+      throw new Error("Usage: run <task.json> [--publish]");
+    const task = TaskSchema.parse(JSON.parse(await read(args[0])));
+    const root = resolve(import.meta.dirname, "..");
+    const version = requireSuccess(
+      await runCommand("codex", ["--version"], { cwd: root }),
+    ).trim();
+    requireSuccess(
+      await runCommand("codex", ["login", "status"], { cwd: root }),
+    );
+    const image = requireSuccess(
+      await runCommand(
+        "podman",
+        [
+          "image",
+          "inspect",
+          "docker.io/library/node:22-slim",
+          "--format",
+          "{{.Id}}",
+        ],
+        { cwd: root },
+      ),
+    ).trim();
+    const verifierSource = await readFile(
+      resolve(root, "scripts/harness-verifier.mjs"),
+      "utf8",
+    );
+    await mkdir(resolve(root, ".factory/verifiers"), { recursive: true });
+    const verifierDir = await mkdtemp(resolve(root, ".factory/verifiers/run-"));
+    const verifierPath = resolve(verifierDir, "harness-verifier.mjs");
+    await writeFile(verifierPath, verifierSource, { flag: "wx" });
+    const verifier = new ContainerVerifier(
+      verifierPath,
+      image,
+      sha256(verifierSource),
+    );
+    const isolation = await verifier.preflight(resolve(root, task.source));
+    const abort = new AbortController();
+    const cancel = () => abort.abort();
+    process.once("SIGINT", cancel);
+    process.once("SIGTERM", cancel);
+    try {
+      const result = await runFactoryTask(task, {
+        root,
+        adapter: new CodexAdapter(),
+        verifier,
+        verifierSource,
+        isolation: { ...isolation, codexVersion: version },
+        signal: abort.signal,
+        publish: args.includes("--publish"),
+      });
+      const { report, ...summary } = result;
+      out({
+        ...summary,
+        url:
+          result.attempts && args.includes("--publish")
+            ? "http://127.0.0.1:5173/pilot.html?source=agent"
+            : undefined,
+      });
+      process.exitCode =
+        result.status === "awaiting-owner"
+          ? 0
+          : result.status === "cancelled"
+            ? 130
+            : 2;
+    } finally {
+      process.removeListener("SIGINT", cancel);
+      process.removeListener("SIGTERM", cancel);
+    }
+  } else if (command === "demo") {
     const target = resolve(args[0] ?? ".factory/demo");
     const f = draftFactory(discover(demoCorpus)[0]);
     await mkdir(target, { recursive: true });
@@ -111,7 +187,7 @@ try {
     });
   } else {
     out(
-      "Factory Workbench\n\n  demo [directory]\n  scan <repository>\n  github-import <prs.json> <repository> <team>\n  merge <corpus.json> [more-corpora.json ...]\n  discover|assess|garden|landscape <corpus.json>\n  draft <corpus.json> [candidate-id]\n  validate <factory.yaml>\n  evaluate <factory.yaml> <run.json> [ISO-time]\n  export <corpus.json> <factory.yaml> <new-directory>\n\nExit codes: 0 success, 1 invalid input, 2 blocked evaluation.\n",
+      "Factory Workbench\n\n  run <task.json> [--publish]\n  demo [directory]\n  scan <repository>\n  github-import <prs.json> <repository> <team>\n  merge <corpus.json> [more-corpora.json ...]\n  discover|assess|garden|landscape <corpus.json>\n  draft <corpus.json> [candidate-id]\n  validate <factory.yaml>\n  evaluate <factory.yaml> <run.json> [ISO-time]\n  export <corpus.json> <factory.yaml> <new-directory>\n\nExit codes: 0 success, 1 invalid input, 2 blocked evaluation.\n",
     );
     if (command && command !== "help") process.exitCode = 1;
   }

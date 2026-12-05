@@ -25,11 +25,19 @@ export interface PilotRun {
   name: string;
   exercise: string;
   attempts: number;
-  outcome: "awaiting-owner" | "fence-blocked";
+  outcome: "awaiting-owner" | "fence-blocked" | "verification-failed";
   evaluations: Evaluation[];
   checks: CheckExecution[];
 }
 export interface PilotReport {
+  execution?: {
+    invocations?: number;
+    mode: "coding-cli";
+    provider: string;
+    status: string;
+    reason: string;
+    baseline: string;
+  };
   sessionId: string;
   startedAt: string;
   finishedAt: string;
