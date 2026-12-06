@@ -5,11 +5,11 @@ test("discover, inspect evidence, draft, and exercise gate decisions", async ({
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Find the work worth repeating." }),
+    page.getByRole("heading", { name: "Process discovery" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Assess the ecosystem" }).click();
+  await page.getByRole("button", { name: "Show repository coverage" }).click();
   await expect(page.getByRole("table")).toBeVisible();
-  await page.getByRole("button", { name: "Draft this factory" }).click();
+  await page.getByRole("button", { name: "Create factory draft" }).click();
   await page.getByRole("button", { name: "Validate YAML" }).click();
   await expect(page.getByRole("status")).toContainText("Valid schema");
   await page
@@ -41,7 +41,7 @@ test("discover, inspect evidence, draft, and exercise gate decisions", async ({
   await expect(page.locator(".record-row")).toHaveCount(1);
   await page.locator(".record-row").click();
   await expect(page.locator(".evidence-detail")).toContainText("demo://jira");
-  await page.getByRole("button", { name: /The gardener/ }).click();
+  await page.getByRole("button", { name: /Policy proposals/ }).click();
   await expect(
     page.getByRole("heading", { name: "Prevent breaking contract" }),
   ).toBeVisible();
@@ -86,10 +86,10 @@ test("mobile fits the viewport and navigation remains usable", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  await page.getByRole("button", { name: "Field guide" }).click();
+  await page.getByRole("button", { name: "Reference" }).click();
   await expect(
     page.getByRole("heading", {
-      name: "Build understanding into the factory.",
+      name: "Reference",
     }),
   ).toBeVisible();
   expect(
@@ -101,10 +101,10 @@ test("mobile fits the viewport and navigation remains usable", async ({
 test("key screens pass automated accessibility checks", async ({ page }) => {
   await page.goto("/");
   for (const name of [
-    "Discover the work",
-    "Design a factory",
+    "Process discovery",
+    "Factory configuration",
     "Evidence library",
-    "Field guide",
+    "Reference",
   ]) {
     await page.getByRole("button", { name, exact: true }).click();
     const result = await new AxeBuilder({ page })

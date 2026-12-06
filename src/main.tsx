@@ -39,11 +39,11 @@ import { GuardrailReviewPanel } from "./guardrail-review";
 
 type Tab = "discover" | "factory" | "evidence" | "gardener" | "learn";
 const nav = [
-  { id: "discover", name: "Discover the work", icon: Search },
-  { id: "factory", name: "Design a factory", icon: GitBranch },
+  { id: "discover", name: "Process discovery", icon: Search },
+  { id: "factory", name: "Factory configuration", icon: GitBranch },
   { id: "evidence", name: "Evidence library", icon: Layers },
-  { id: "gardener", name: "The gardener", icon: Leaf },
-  { id: "learn", name: "Field guide", icon: BookOpen },
+  { id: "gardener", name: "Policy proposals", icon: Leaf },
+  { id: "learn", name: "Reference", icon: BookOpen },
 ] as const;
 function download(name: string, value: unknown) {
   const blob = new Blob(
@@ -223,12 +223,12 @@ function App() {
             Local workspace
             <small>
               {corpus.mode === "demo"
-                ? "A teaching environment"
+                ? "Synthetic example data"
                 : "Imported observations"}
             </small>
           </div>
         </div>
-        <span className="nav-label">THE FACTORY LIFECYCLE</span>
+        <span className="nav-label">WORKSPACE</span>
         <nav aria-label="Main navigation">
           {nav.map((n) => (
             <button
@@ -250,20 +250,13 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="principle">
-            <ShieldCheck size={20} />
-            <p>
-              Trust comes from evidence.
-              <small>Every workflow should explain itself.</small>
-            </p>
-          </div>
           <button className="sidebar-help" onClick={() => setTab("learn")}>
             <CircleHelp size={16} />
-            How this workbench works
+            Usage and definitions
             <ArrowRight size={15} />
           </button>
           <span className="version">
-            LOCAL FIRST <span>v0.1 / foundation</span>
+            Local workspace <span>v0.1</span>
           </span>
         </div>
       </aside>
@@ -298,18 +291,18 @@ function App() {
             <div className="demo-banner">
               <span>
                 <span className="demo-dot" />
-                EXAMPLE WORKSPACE
+                SYNTHETIC DATA
               </span>
               <p>
-                Synthetic observations. Explore the method, then bring your
-                team’s evidence.
+                Example observations only. Import team records to analyze actual
+                work.
               </p>
               <button
                 onClick={() =>
                   download("observations-example.json", demoCorpus)
                 }
               >
-                Get sample data <ArrowDownToLine size={14} />
+                Download example data <ArrowDownToLine size={14} />
               </button>
             </div>
           )}
@@ -331,13 +324,10 @@ function App() {
             <>
               <div className="page-heading">
                 <div>
-                  <p className="eyebrow">
-                    FROM EVERYDAY WORK TO REPEATABLE SYSTEMS
-                  </p>
-                  <h1>Find the work worth repeating.</h1>
+                  <h1>Process discovery</h1>
                   <p className="subtitle">
-                    Understand the team. Follow the evidence. Design a path
-                    others can trust.
+                    Review recurring work, inferred handoffs, and gaps in
+                    repository coverage.
                   </p>
                 </div>
                 <button
@@ -345,7 +335,9 @@ function App() {
                   onClick={() => setShowAssessment(!showAssessment)}
                 >
                   <ClipboardList size={16} />
-                  {showAssessment ? "Hide assessment" : "Assess the ecosystem"}
+                  {showAssessment
+                    ? "Hide repository coverage"
+                    : "Show repository coverage"}
                 </button>
               </div>
               <div className="scope-strip">
@@ -371,7 +363,7 @@ function App() {
                 </div>
                 <div>
                   <strong>{candidates.length}</strong>
-                  <small>candidate work loops</small>
+                  <small>candidate processes</small>
                 </div>
                 <div className="scope-note">
                   {Math.max(0, corpus.expectedRepositories - observations)}{" "}
@@ -383,7 +375,7 @@ function App() {
               {showAssessment && (
                 <section className="panel assessment">
                   <div className="section-title">
-                    <h2>What do we actually know?</h2>
+                    <h2>Repository coverage</h2>
                     <Badge>Observation coverage</Badge>
                   </div>
                   <p className="muted">
@@ -431,7 +423,7 @@ function App() {
               <div className="discovery-layout">
                 <section className="candidate-list">
                   <div className="section-title">
-                    <h2>Repeatable work</h2>
+                    <h2>Candidate processes</h2>
                     <span className="muted">
                       {candidates.length} candidates
                     </span>
@@ -487,7 +479,7 @@ function App() {
                   <section className="panel loop-panel">
                     <div className="section-title">
                       <div>
-                        <p className="eyebrow">CANDIDATE UNDER THE LENS</p>
+                        <p className="eyebrow">SELECTED PROCESS</p>
                         <h2>{selected.name}</h2>
                       </div>
                       <Badge tone="teal">
@@ -495,22 +487,21 @@ function App() {
                       </Badge>
                     </div>
                     <p className="muted">
-                      A proposed process, inferred from {selected.occurrences}{" "}
-                      distinct work items. Validate it with the people doing the
-                      work.
+                      Inferred from {selected.occurrences} distinct work items.
+                      Process ownership and exceptions require team review.
                     </p>
                     <div
                       className="process-map"
-                      aria-label="Proposed factory lifecycle"
+                      aria-label="Default workflow template"
                     >
                       <div className="map-label">
                         <span className="map-dot" />
-                        PROPOSED PAVED PATH
+                        DEFAULT WORKFLOW TEMPLATE
                       </div>
                       <div className="map-nodes">
                         {[
                           {
-                            name: "Understand",
+                            name: "Assess",
                             detail: "Intent + impact",
                             icon: Search,
                           },
@@ -548,14 +539,14 @@ function App() {
                       </div>
                       <div className="map-fence">
                         <ShieldCheck size={15} />
-                        <span>The fence</span> Scope · permissions · evidence ·
-                        stop conditions
+                        <span>Fence</span> Scope · permissions · evidence · stop
+                        conditions
                       </div>
                       <div className="garden-loop">
                         <Leaf size={15} />
-                        <span>Learn from corrections</span>
+                        <span>Recorded corrections</span>
                         <span className="dashed-line" />
-                        <span>Propose a better path</span>
+                        <span>Policy proposals</span>
                       </div>
                     </div>
                     <div className="two-column">
@@ -608,30 +599,17 @@ function App() {
                           setTab("evidence");
                         }}
                       >
-                        Explore source evidence <ArrowRight size={15} />
+                        View source evidence <ArrowRight size={15} />
                       </button>
                       <button
                         className="button primary"
                         onClick={() => build(selected)}
                       >
-                        Draft this factory <ArrowRight size={16} />
+                        Create factory draft <ArrowRight size={16} />
                       </button>
                     </div>
                   </section>
                 )}
-              </div>
-              <div className="teaching-note">
-                <BookOpen size={20} />
-                <div>
-                  <strong>Repeated doesn’t automatically mean right.</strong>
-                  <p>
-                    A pattern becomes a paved path only after its intent,
-                    exceptions, and verification are understood.
-                  </p>
-                </div>
-                <button className="text-button" onClick={() => setTab("learn")}>
-                  Read the field guide <ArrowRight size={15} />
-                </button>
               </div>
             </>
           )}
@@ -639,13 +617,10 @@ function App() {
             <>
               <div className="page-heading">
                 <div>
-                  <p className="eyebrow">
-                    REUSABLE COMPONENTS. EXPLICIT RULES.
-                  </p>
-                  <h1>A factory you can inspect.</h1>
+                  <h1>Factory configuration</h1>
                   <p className="subtitle">
-                    Shape the path in YAML. Every stage names its owner,
-                    purpose, and required evidence.
+                    Edit stages, ownership, scope limits, and evidence
+                    requirements in YAML.
                   </p>
                 </div>
                 <button
@@ -714,7 +689,7 @@ function App() {
                 <div className="factory-right">
                   <section className="panel">
                     <div className="section-title">
-                      <h2>Walk the path</h2>
+                      <h2>Workflow stages</h2>
                       <span className="muted">
                         {factory?.stages.length ?? 0} stages
                       </span>
@@ -737,7 +712,7 @@ function App() {
                     </div>
                     {factory?.stages[stageIndex] && (
                       <div className="stage-detail">
-                        <span className="eyebrow">WHAT HAPPENS HERE</span>
+                        <span className="eyebrow">STAGE INSTRUCTION</span>
                         <p>{factory.stages[stageIndex].instruction}</p>
                         <div className="tags">
                           {factory.stages[stageIndex].checks.map((c) => (
@@ -749,8 +724,10 @@ function App() {
                   </section>
                   <section className="fence-card">
                     <ShieldCheck size={25} />
-                    <h2>The fence</h2>
-                    <p>Boundaries the host must enforce.</p>
+                    <h2>Execution limits</h2>
+                    <p>
+                      The host must enforce these scope and evidence limits.
+                    </p>
                     {factory && (
                       <dl>
                         <div>
@@ -792,8 +769,7 @@ function App() {
               <section className="panel simulator">
                 <div className="section-title">
                   <div>
-                    <p className="eyebrow">SEE WHY WORK ADVANCES — OR STOPS</p>
-                    <h2>Gate laboratory</h2>
+                    <h2>Gate evaluation</h2>
                   </div>
                   <label className="button secondary small">
                     <Upload size={15} />
@@ -919,8 +895,7 @@ function App() {
             <>
               <div className="page-heading">
                 <div>
-                  <p className="eyebrow">A TRACEABLE FOUNDATION</p>
-                  <h1>Show what you know.</h1>
+                  <h1>Evidence library</h1>
                   <p className="subtitle">
                     Observations retain their source, revision, ownership, and
                     uncertainty.
@@ -1072,7 +1047,7 @@ function App() {
                   ) : (
                     <div className="detail-empty">
                       <Layers size={32} />
-                      <h3>Follow a claim to its source.</h3>
+                      <h3>No observation selected</h3>
                       <p>
                         Select an observation to inspect the excerpt and
                         provenance.
@@ -1087,13 +1062,9 @@ function App() {
             <>
               <div className="page-heading">
                 <div>
-                  <p className="eyebrow">
-                    MAKE THE NEXT CHANGE EASIER TO GET RIGHT
-                  </p>
-                  <h1>Cultivate the system.</h1>
+                  <h1>Policy proposals</h1>
                   <p className="subtitle">
-                    Turn recurring corrections into proposals for better
-                    architecture, checks, and paved paths.
+                    Review policy changes proposed from recurring corrections.
                   </p>
                 </div>
                 <button
@@ -1107,11 +1078,11 @@ function App() {
               <div className="gardener-intro">
                 <Leaf size={36} />
                 <div>
-                  <h2>The gardener improves the environment.</h2>
+                  <h2>Proposal review requirements</h2>
                   <p>
-                    It records where the process broke down and proposes a
-                    durable fix. Changes to the fence go through review and
-                    validation.
+                    The gardener groups recorded corrections by failure
+                    category. Each proposed rule requires test cases, historical
+                    replay, and owner review before adoption.
                   </p>
                 </div>
                 <Badge tone="teal">Proposals only</Badge>
@@ -1127,7 +1098,7 @@ function App() {
                     </div>
                     <h2>{p.title}</h2>
                     <p className="muted">{p.recommendation}</p>
-                    <h3>Before this becomes a guardrail</h3>
+                    <h3>Required validation</h3>
                     <ol>
                       {p.qualification.map((q) => (
                         <li key={q}>{q}</li>
@@ -1149,7 +1120,7 @@ function App() {
                     <h2>No corrections classified yet</h2>
                     <p>
                       Import correction observations with a failure:category tag
-                      to start a learning loop.
+                      to generate proposals by failure category.
                     </p>
                   </div>
                 )}
@@ -1160,11 +1131,10 @@ function App() {
             <>
               <div className="page-heading">
                 <div>
-                  <p className="eyebrow">THE FIELD GUIDE</p>
-                  <h1>Build understanding into the factory.</h1>
+                  <h1>Reference</h1>
                   <p className="subtitle">
-                    A shared language for the team, the application, and the
-                    harness doing the work.
+                    Factory concepts, verification methods, and supported import
+                    formats.
                   </p>
                   <p>
                     <a href="/pilot.html">
@@ -1182,15 +1152,15 @@ function App() {
                     "Collect bounded evidence from repositories, work items, design decisions, and review history. Record unknowns. Infer candidate loops, then validate them with the team.",
                   ],
                   [
-                    "The paved path",
+                    "Qualified workflow",
                     "A repeatable process with an explicit trigger, inputs, owner, steps, acceptance criteria, and evidence. A frequent practice is still a candidate until qualified.",
                   ],
                   [
-                    "The fence",
+                    "Fence: execution limits",
                     "Executable limits on scope and authority. Types, architectural rules, static checks, repository permissions, budgets, and gates should enforce what prompts cannot guarantee.",
                   ],
                   [
-                    "The gardener",
+                    "Gardener: policy maintenance",
                     "A maintenance loop that traces recurring failures to structural improvements. Each proposal needs a counterexample, a valid example, historical replay, and owner review.",
                   ],
                   [
@@ -1209,16 +1179,16 @@ function App() {
                 ))}
               </div>
               <section className="panel guide-checks">
-                <h2>A verification portfolio, selected by risk</h2>
+                <h2>Verification methods</h2>
                 <p className="muted">
-                  Use complementary checks. More checks do not automatically
-                  mean more confidence.
+                  Select checks for specific failure modes. Document coverage
+                  and known gaps for each method.
                 </p>
                 <div className="verification-grid">
                   {[
                     [
                       "Architecture + types",
-                      "Make forbidden dependencies and invalid states hard to express.",
+                      "Detect disallowed dependencies and type violations.",
                     ],
                     [
                       "Unit + property tests",
@@ -1250,7 +1220,7 @@ function App() {
                 </div>
               </section>
               <section className="panel">
-                <h2>Bring your own evidence</h2>
+                <h2>Observation imports</h2>
                 <p className="muted">
                   Use the example collection as the normalized JSON contract for
                   Jira, Figma, Glean / SharePoint, and repository observations.
@@ -1278,10 +1248,10 @@ function App() {
                       try {
                         localStorage.removeItem("factory-corpus-v1");
                       } catch {}
-                      setNotice("Teaching example loaded.");
+                      setNotice("Synthetic example data loaded.");
                     }}
                   >
-                    Load teaching example
+                    Load example data
                   </button>
                 </div>
               </section>
@@ -1291,8 +1261,6 @@ function App() {
             <span>
               <Activity size={13} /> Factory Workbench
             </span>
-            <span>Observe → qualify → operate → learn</span>
-            <span>Evidence before autonomy</span>
           </footer>
         </main>
       </div>

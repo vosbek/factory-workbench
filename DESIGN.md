@@ -9,6 +9,7 @@ Audience: experienced application owners and engineering leads reviewing changes
 - Product workspace, with consistent navigation, source/run context, useful controls, and event inspection that preserves workflow context.
 - Compact tables and executable-data-derived traces. Clear readable typography, disciplined spacing, semantic status colors, and complete interaction states.
 - No marketing slogans, hero sections, decorative statistic tiles, generic card grids, fabricated KPIs, fake controls, or decorative AI imagery inside evidence reports.
+- Name screens after their contents or task: Process discovery, Factory configuration, Evidence library, Policy proposals. Use concrete verbs for actions: Create factory draft, View source evidence, Export observations. Avoid motivational headings, rhetorical slogans, and claims about trust or confidence. Keep explanations that support a specific decision; remove decorative copy rather than replacing it with another tagline.
 - Keep observed execution, hypothetical action evaluations, missing evidence, policy prohibitions, and unsupported capabilities distinct.
 - Do not represent local producer labels, policy flags, or UI polish as authenticated authority or production readiness.
 - Images may establish a visual direction or explain a concept. Execution diagrams, measurements, decisions, and evidence must come from recorded data.

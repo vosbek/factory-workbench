@@ -113,7 +113,7 @@ test("draft designer explains template choices and treats user text as data", as
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Draft this factory" }).click();
+  await page.getByRole("button", { name: "Create factory draft" }).click();
   const panel = page.getByRole("region", { name: "Guardrail rationale" });
   await expect(panel).toContainText("Template recommendation");
   await panel

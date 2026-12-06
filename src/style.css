@@ -63,8 +63,8 @@ p {
 h1 {
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 36px;
-  letter-spacing: -1.3px;
+  font-size: 24px;
+  letter-spacing: -0.4px;
   line-height: 1.2;
   margin-bottom: 12px;
 }
@@ -374,7 +374,7 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 .eyebrow {
   font-size: 9px;
@@ -1265,9 +1265,6 @@ summary .badge {
   white-space: nowrap;
 }
 @media (min-width: 1500px) {
-  h1 {
-    font-size: 41px;
-  }
   main {
     padding-top: 30px;
   }
@@ -1320,7 +1317,7 @@ summary .badge {
     font-size: 10px;
   }
   h1 {
-    font-size: 30px;
+    font-size: 24px;
   }
   .discovery-layout {
     grid-template-columns: 220px minmax(0, 1fr);
@@ -1503,8 +1500,8 @@ summary .badge {
     margin-bottom: 24px;
   }
   h1 {
-    font-size: 29px;
-    letter-spacing: -1px;
+    font-size: 22px;
+    letter-spacing: -0.3px;
   }
   .subtitle {
     font-size: 12px;

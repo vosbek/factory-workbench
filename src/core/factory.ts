@@ -48,7 +48,7 @@ export function draftFactory(candidate: Candidate): Factory {
     version: 1,
     id: candidate.id,
     name: candidate.name,
-    purpose: `A reviewable paved path for ${candidate.name.toLowerCase()}.`,
+    purpose: `Workflow for ${candidate.name.toLowerCase()}.`,
     owner: candidate.teams[0] ?? "Unassigned",
     status: "draft",
     evidenceRefs: candidate.evidenceRefs,
