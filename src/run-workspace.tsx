@@ -24,6 +24,7 @@ import { buildTransitions, type TransitionSnapshot } from "./pilot/transitions";
 import { renderReadable } from "../public/readable.js";
 import "../public/readable.css";
 import "./run-workspace.css";
+import { GuardrailReviewPanel } from "./guardrail-review";
 
 type Bundle = {
   report: PilotReport;
@@ -755,6 +756,12 @@ function App() {
           )}
           {view.tab === "fence" && (
             <>
+              <GuardrailReviewPanel
+                factory={factory}
+                evaluation={evaluation}
+                run={input}
+                onArtifact={(path) => void inspectArtifact(path)}
+              />
               <div className="run-section-bar">
                 <h2>Scope decisions</h2>
                 <button
@@ -1095,7 +1102,7 @@ function App() {
       <footer className="run-statusbar">
         <span>
           <span className="run-local-dot" />
-          Local · read-only review
+          Local · review workspace
         </span>
         <span>{report.events.length} session events · decisions replayed</span>
         <button

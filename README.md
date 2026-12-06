@@ -21,6 +21,7 @@ Open the URL Vite prints (normally `http://127.0.0.1:5173`). The example contain
 - Strict normalized imports for observations from GitHub, Jira, Figma, Glean / SharePoint, repositories, or manual research. A native GitHub PR JSON importer and bounded read-only metadata scanner.
 - Deterministic recurrence counts, chronology-based handoff hypotheses, contradictions, and missing-evidence reports.
 - Ordered factory stages assembled from reusable components. Exact policy/revision binding, path/repository limits, attempt budgets, evidence freshness, producer allowlists, and reviewer separation.
+- Human-readable guardrail rationale in the designer and run workspace: risks, mechanisms, costs, source fields, and questions before changing a rule. Record and export a local curation draft bound to the policy version. [Curation workflow and limits](docs/GUARDRAIL-CURATION.md).
 - Gardener proposals with positive/negative examples and historical replay as qualification requirements.
 - CLI, tested MCP stdio server, Claude Code plugin skill, and documented Copilot/Devin setup.
 - Exportable factory bundles and an Archviz-compatible inferred handoff map.

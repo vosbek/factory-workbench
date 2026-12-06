@@ -35,3 +35,9 @@ Inspect desktop and mobile screenshots, event-inspector behavior, keyboard close
 The primary execution surface is `/pilot.html`: run queue at left, attempt and stage selection in the center, persistent evidence/context inspector at right. It answers where work stopped, why, which evidence supports the decision, and what the policy permits next. Failures sort before passing checks. Tabs scope the task instead of scrolling through report sections. Retain the full report at `/pilot-report.html` for comprehensive review.
 
 The signature interaction is the selectable attempt/stage lane: retry history stays visible while checks and events narrow to the selected stage. Use the existing slate/white/blue token palette and UI/monospace type roles. Selected rows, semantic state colors, compact controls, and URL-backed selection carry information. No new decorative imagery or generated evidence.
+
+## Human curation
+
+Rules must explain why an owner would select them, not just whether an attempt passed. Keep configured settings, general design guidance, generator heuristics, observed results, and human rationale visibly distinct. Never infer the original author's reasoning from a passing result. Show missing rationale plainly. A curator needs the concrete risk, enforcement mechanism, cost, supporting evidence, and questions to resolve before changing a rule.
+
+The guardrail view uses a rule index and a readable decision record, with a native selector on mobile. Curation drafts are separate from the policy and bound to its exact fingerprint. Local draft saving must never imply authenticated approval or change enforcement.

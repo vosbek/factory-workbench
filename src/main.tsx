@@ -35,6 +35,7 @@ import { importCorpus } from "./core/imports";
 import { exportBundle } from "./core/export";
 import { RunSchema, type Corpus, type Observation } from "./core/schema";
 import "./style.css";
+import { GuardrailReviewPanel } from "./guardrail-review";
 
 type Tab = "discover" | "factory" | "evidence" | "gardener" | "learn";
 const nav = [
@@ -781,6 +782,13 @@ function App() {
                   </section>
                 </div>
               </div>
+              {factory && (
+                <GuardrailReviewPanel
+                  factory={factory}
+                  evaluation={evaluation ?? undefined}
+                  candidate={selected}
+                />
+              )}
               <section className="panel simulator">
                 <div className="section-title">
                   <div>
