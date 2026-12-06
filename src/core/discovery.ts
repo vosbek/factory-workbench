@@ -46,14 +46,18 @@ export function discover(input: Corpus): Candidate[] {
           .filter((r) => r.activity !== "correction")
           .sort(
             (a, b) =>
-              a.observedAt.localeCompare(b.observedAt) ||
+              Date.parse(a.observedAt) - Date.parse(b.observedAt) ||
               a.id.localeCompare(b.id),
           );
         const seen = new Set<string>();
         for (let i = 1; i < steps.length; i++) {
           const a = steps[i - 1],
             b = steps[i];
-          if (a.team === b.team || a.observedAt === b.observedAt) continue;
+          if (
+            a.team === b.team ||
+            Date.parse(a.observedAt) === Date.parse(b.observedAt)
+          )
+            continue;
           const key = JSON.stringify([a.team, b.team]);
           const edge = edges.get(key) ?? {
             from: a.team,

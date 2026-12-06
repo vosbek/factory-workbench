@@ -8,8 +8,9 @@ test("discover, inspect evidence, draft, and exercise gate decisions", async ({
     page.getByRole("heading", { name: "Process discovery" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Show repository coverage" }).click();
-  await expect(page.getByRole("table")).toBeVisible();
+  await expect(page.locator(".assessment").getByRole("table")).toBeVisible();
   await page.getByRole("button", { name: "Create factory draft" }).click();
+  await page.getByText("Edit factory YAML", { exact: true }).click();
   await page.getByRole("button", { name: "Validate YAML" }).click();
   await expect(page.getByRole("status")).toContainText("Valid schema");
   await page

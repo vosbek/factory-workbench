@@ -25,6 +25,8 @@ import { renderReadable } from "../public/readable.js";
 import "../public/readable.css";
 import "./run-workspace.css";
 import { GuardrailReviewPanel } from "./guardrail-review";
+import { explainEvaluation } from "./core/explanations";
+import "./understanding.css";
 
 type Bundle = {
   report: PilotReport;
@@ -313,13 +315,9 @@ function App() {
     (e) => e.runId === run.id && e.attempt === attempt,
   );
   const stage = evaluation.stages.find((s) => s.id === view.stage);
-  const stop =
-    evaluation.fence.find((f) => f.status === "blocked") ??
-    evaluation.stages
-      .find((s) => s.status === "blocked")
-      ?.checks.find((c) => c.status === "blocked");
   const stoppedAtFence = evaluation.fence.some((f) => f.status === "blocked");
   const owner = !stoppedAtFence && evaluation.nextStage === "handoff";
+  const explanation = explainEvaluation(evaluation);
   const testRows = checks.flatMap((c) =>
     c.tests
       ? c.tests.map((t) => ({
@@ -513,6 +511,84 @@ function App() {
             </p>
           )}
         </div>
+        <section className="u-run-summary" aria-label="Attempt interpretation">
+          <h2>{explanation.title}</h2>
+          <p>{explanation.reason}</p>
+          <dl className="u-facts">
+            <div>
+              <dt>Change under review</dt>
+              <dd>
+                {input.changedFiles.length
+                  ? input.changedFiles.join(", ")
+                  : "No changed files declared"}
+                . This is the selected attempt's declared scope; inspect the
+                retained diff to verify actual changes.
+              </dd>
+            </div>
+            <div>
+              <dt>Verification observed</dt>
+              <dd>
+                {testRows.length
+                  ? `${testRows.filter((test) => test.passed).length} of ${testRows.length} displayed check groups passed. ${testRows.filter((test) => !test.passed).length} failed. These counts do not represent the upstream full suite.`
+                  : "No command check results were recorded for this attempt."}
+              </dd>
+            </div>
+            <div>
+              <dt>Next human decision</dt>
+              <dd>{explanation.next}</dd>
+            </div>
+          </dl>
+          <button
+            onClick={() => navigate({ tab: explanation.target, stage: "all" })}
+          >
+            {explanation.target === "fence"
+              ? "Review blocking rules"
+              : explanation.target === "checks"
+                ? "Review verification evidence"
+                : "Review handoff conditions"}
+          </button>
+          <button
+            className="u-inspect-gate"
+            onClick={() =>
+              inspect({
+                title: "Gate decision",
+                subtitle: `Attempt ${attempt} at ${snapshot.at}`,
+                value: evaluation,
+              })
+            }
+          >
+            Inspect gate
+          </button>
+          {run.evaluations.length > 1 && (
+            <details>
+              <summary>What changed across attempts</summary>
+              <ol>
+                {run.evaluations.map((item, index) => {
+                  const interpretation = explainEvaluation(item);
+                  return (
+                    <li key={item.runId}>
+                      <button
+                        onClick={() =>
+                          navigate({ attempt: index + 1, stage: "all" })
+                        }
+                      >
+                        Inspect attempt {index + 1}
+                      </button>
+                      <p>
+                        <strong>{interpretation.title}.</strong>{" "}
+                        {interpretation.reason}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p>
+                Each description refers to its own recorded evaluation. A later
+                result does not replace an earlier failure.
+              </p>
+            </details>
+          )}
+        </section>
         <section className="run-route" aria-label="Attempt history">
           <div className="run-section-bar">
             <h2>Execution</h2>
@@ -565,34 +641,6 @@ function App() {
               </div>
             </div>
           ))}
-          <div className={`run-stop ${owner ? "pending" : ""}`}>
-            <CircleAlert size={16} aria-hidden="true" />
-            <div>
-              <strong>
-                {stoppedAtFence
-                  ? "Stopped at the fence"
-                  : owner
-                    ? "Waiting for owner evidence"
-                    : `Stopped at ${evaluation.nextStage}`}
-              </strong>
-              <span>
-                {testRows.some((t) => !t.passed)
-                  ? `${testRows.filter((t) => !t.passed).length} check groups failed. Owner review was not reached.`
-                  : (stop?.reason ?? snapshot.state)}
-              </span>
-            </div>
-            <button
-              onClick={() =>
-                inspect({
-                  title: "Gate decision",
-                  subtitle: `Attempt ${attempt} · ${snapshot.at}`,
-                  value: evaluation,
-                })
-              }
-            >
-              Inspect gate <ChevronRight size={14} />
-            </button>
-          </div>
         </section>
         <nav className="run-tabs" aria-label="Run views">
           {tabs.map((tab) => (
@@ -840,6 +888,12 @@ function App() {
           )}
           {view.tab === "events" && (
             <>
+              <p className="run-footnote">
+                Read the recorded action first, then use its loop and stage to
+                locate it in the process. Open an event for inputs, outputs, and
+                linked artifacts. The event identifier and timestamp preserve
+                the recorded order.
+              </p>
               <div className="run-section-bar">
                 <h2>
                   Attempt event log{" "}
@@ -863,7 +917,7 @@ function App() {
                     <tr>
                       <th>Event / UTC</th>
                       <th>Loop / stage</th>
-                      <th>Recorded action</th>
+                      <th>What happened</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -902,8 +956,8 @@ function App() {
                           <small>{e.stage}</small>
                         </td>
                         <td>
-                          <strong>{e.type}</strong>
-                          <span>{e.summary}</span>
+                          <strong>{e.summary}</strong>
+                          <span>{e.type}</span>
                         </td>
                       </tr>
                     ))}
@@ -923,6 +977,15 @@ function App() {
           )}
           {view.tab === "actions" && (
             <>
+              <div className="u-decision">
+                <h2>Decision required</h2>
+                <p>{explanation.next}</p>
+                <p className="run-footnote">
+                  The options below are policy evaluations at the recorded time.
+                  Open an option to inspect its conditions; these controls do
+                  not execute it.
+                </p>
+              </div>
               <div className="run-section-bar">
                 <h2>Policy evaluation from this attempt</h2>
                 <span>Hypothetical · no execution</span>

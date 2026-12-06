@@ -42,3 +42,16 @@ The signature interaction is the selectable attempt/stage lane: retry history st
 Rules must explain why an owner would select them, not just whether an attempt passed. Keep configured settings, general design guidance, generator heuristics, observed results, and human rationale visibly distinct. Never infer the original author's reasoning from a passing result. Show missing rationale plainly. A curator needs the concrete risk, enforcement mechanism, cost, supporting evidence, and questions to resolve before changing a rule.
 
 The guardrail view uses a rule index and a readable decision record, with a native selector on mobile. Curation drafts are separate from the policy and bound to its exact fingerprint. Local draft saving must never imply authenticated approval or change enforcement.
+
+## Human understanding
+
+Each operational screen should lead with the decision facing its user, the relevant recorded facts, and the uncertainty that remains. Follow with evidence and an action that opens the supporting material or the next review step. A renamed heading is not sufficient if people still have to reconstruct the meaning from raw fields.
+
+- Discovery: explain the grouping, show actual work items, distinguish activity coverage from complete histories, and present conflicting statements together. Inferred handoffs must link to their supporting records.
+- Configuration: show responsibilities, required evidence, progression, and stop conditions before the YAML editor. Invalid configuration must remove the stale overview.
+- Evidence: show how a record is used, explicit contradictions in either direction, and related records for the same work item. Sequence is not proof of causality.
+- Proposals: show the reported failure and source records before validation requirements. A requirement is not a completed check; grouped failures do not establish root cause.
+- Runs: interpret the selected attempt, not the eventual run outcome. Preserve failed attempts when later attempts pass. Keep recorded actions, hypothetical options, and approval separate.
+- Reference: organize guidance around tasks, with definitions available on demand.
+
+Avoid adding a repeated explanation to every panel. Use progressive disclosure for technical details and source lists. Validate comprehension paths in browser tests and inspect desktop and mobile layouts; passing accessibility checks alone does not establish usability.

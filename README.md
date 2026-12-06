@@ -81,6 +81,7 @@ The YAML format belongs to this project. Harness portability means a shared CLI/
 - [Onboarding and the 27-repository research pilot](docs/ONBOARDING.md)
 - [Harness installation and enforcement boundaries](docs/HARNESSES.md)
 - [Architecture and decision record](docs/ARCHITECTURE.md)
+- [Interface decisions and evidence boundaries](docs/UNDERSTANDING-REVIEW.md)
 - [Research, sources, and Archviz integration](docs/RESEARCH.md)
 
 ```text

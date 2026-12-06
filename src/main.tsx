@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Activity,
@@ -6,9 +6,7 @@ import {
   ArrowRight,
   BookOpen,
   Boxes,
-  Braces,
   Check,
-  CheckCheck,
   ChevronRight,
   CircleHelp,
   ClipboardList,
@@ -18,7 +16,6 @@ import {
   Leaf,
   Play,
   Search,
-  ShieldCheck,
   Upload,
   X,
 } from "lucide-react";
@@ -36,6 +33,12 @@ import { exportBundle } from "./core/export";
 import { RunSchema, type Corpus, type Observation } from "./core/schema";
 import "./style.css";
 import { GuardrailReviewPanel } from "./guardrail-review";
+import {
+  CandidateUnderstanding,
+  FactoryUnderstanding,
+  EvidenceUnderstanding,
+  ProposalUnderstanding,
+} from "./understanding";
 
 type Tab = "discover" | "factory" | "evidence" | "gardener" | "learn";
 const nav = [
@@ -78,6 +81,9 @@ function Badge({
 function App() {
   const [corpus, setCorpus] = useState<Corpus>(initialCorpus),
     [tab, setTab] = useState<Tab>("discover");
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab]);
   const candidates = discover(corpus),
     assessments = assess(corpus),
     proposals = garden(corpus);
@@ -97,7 +103,7 @@ function App() {
     [source, setSource] = useState("all"),
     [record, setRecord] = useState<Observation | null>(null);
   const [showAssessment, setShowAssessment] = useState(false);
-  const [stageIndex, setStageIndex] = useState(0);
+  const [yamlOpen, setYamlOpen] = useState(false);
   let factory;
   try {
     factory = parseFactory(yaml);
@@ -117,7 +123,6 @@ function App() {
     setYaml(factoryYaml(draftFactory(c)));
     setEvaluation(null);
     setValidation("");
-    setStageIndex(0);
     setTab("factory");
   }
   async function load(file: File | undefined, type: "corpus" | "run") {
@@ -465,11 +470,9 @@ function App() {
                         {c.occurrences} work items <span>·</span>{" "}
                         {c.repositories.length} repositories
                       </span>
-                      <span className="coverage-track">
-                        <i style={{ width: `${c.coverage}%` }} />
-                      </span>
                       <span className="candidate-bottom">
-                        {c.coverage}% activity coverage
+                        {c.contradictions.length} conflicts · {c.gaps.length}{" "}
+                        review flags
                         <ChevronRight size={16} />
                       </span>
                     </button>
@@ -490,106 +493,11 @@ function App() {
                       Inferred from {selected.occurrences} distinct work items.
                       Process ownership and exceptions require team review.
                     </p>
-                    <div
-                      className="process-map"
-                      aria-label="Default workflow template"
-                    >
-                      <div className="map-label">
-                        <span className="map-dot" />
-                        DEFAULT WORKFLOW TEMPLATE
-                      </div>
-                      <div className="map-nodes">
-                        {[
-                          {
-                            name: "Assess",
-                            detail: "Intent + impact",
-                            icon: Search,
-                          },
-                          {
-                            name: "Build",
-                            detail: "Bounded change",
-                            icon: Braces,
-                          },
-                          {
-                            name: "Verify",
-                            detail: "Independent checks",
-                            icon: CheckCheck,
-                          },
-                          {
-                            name: "Handoff",
-                            detail: "Owner decision",
-                            icon: ArrowRight,
-                          },
-                        ].map((s, i) => (
-                          <React.Fragment key={s.name}>
-                            <div className="map-node">
-                              <span>
-                                <s.icon size={23} />
-                              </span>
-                              <strong>{s.name}</strong>
-                              <small>{s.detail}</small>
-                            </div>
-                            {i < 3 && (
-                              <div className="map-connector">
-                                <ArrowRight size={16} />
-                              </div>
-                            )}
-                          </React.Fragment>
-                        ))}
-                      </div>
-                      <div className="map-fence">
-                        <ShieldCheck size={15} />
-                        <span>Fence</span> Scope · permissions · evidence · stop
-                        conditions
-                      </div>
-                      <div className="garden-loop">
-                        <Leaf size={15} />
-                        <span>Recorded corrections</span>
-                        <span className="dashed-line" />
-                        <span>Policy proposals</span>
-                      </div>
-                    </div>
-                    <div className="two-column">
-                      <div>
-                        <h3>Handoffs to investigate</h3>
-                        {selected.handoffs.length ? (
-                          selected.handoffs.slice(0, 3).map((h) => (
-                            <button
-                              className="handoff"
-                              key={h.from + h.to}
-                              onClick={() => showEvidence(h.evidenceRefs[0])}
-                            >
-                              <span>
-                                {h.from}
-                                <ArrowRight size={13} />
-                                {h.to}
-                              </span>
-                              <small>{h.count} work items · inferred</small>
-                            </button>
-                          ))
-                        ) : (
-                          <p className="muted">
-                            No cross-team sequence observed.
-                          </p>
-                        )}
-                      </div>
-                      <div>
-                        <h3>Qualification notes</h3>
-                        <ul className="notes-list">
-                          <li>Confirm acceptance criteria and ownership</li>
-                          <li>Map downstream contract and journey checks</li>
-                          {selected.contradictions.length > 0 && (
-                            <li className="amber-text">
-                              {selected.contradictions.length} contradictory
-                              source to resolve
-                            </li>
-                          )}
-                          {selected.gaps.map((g) => (
-                            <li key={g}>{g}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
+                    <CandidateUnderstanding
+                      corpus={corpus}
+                      candidate={selected}
+                      onEvidence={showEvidence}
+                    />
                     <div className="panel-footer">
                       <button
                         className="text-button"
@@ -619,8 +527,8 @@ function App() {
                 <div>
                   <h1>Factory configuration</h1>
                   <p className="subtitle">
-                    Edit stages, ownership, scope limits, and evidence
-                    requirements in YAML.
+                    Review responsibilities, required evidence, and stop
+                    conditions before changing the configuration.
                   </p>
                 </div>
                 <button
@@ -631,140 +539,81 @@ function App() {
                   Export factory bundle
                 </button>
               </div>
-              <div className="factory-layout">
-                <section className="panel editor-panel">
-                  <div className="section-title">
-                    <h2>
-                      <FileJson size={18} />
-                      factory.yaml
-                    </h2>
-                    <Badge>{factory?.status ?? "Invalid"}</Badge>
-                  </div>
-                  <label className="sr-only" htmlFor="yaml-editor">
-                    Factory YAML
-                  </label>
-                  <textarea
-                    id="yaml-editor"
-                    className="yaml-editor"
-                    spellCheck={false}
-                    value={yaml}
-                    onChange={(e) => {
-                      setYaml(e.target.value);
-                      setEvaluation(null);
-                      setValidation("");
-                    }}
-                  />
-                  <div className="panel-footer">
-                    <button
-                      className="button secondary small"
-                      onClick={() => {
-                        try {
-                          parseFactory(yaml);
-                          setValidation(
-                            "Valid schema. Qualification and evidence are separate checks.",
-                          );
-                          setError("");
-                        } catch (e) {
-                          setValidation("");
-                          setError(String(e));
-                        }
-                      }}
-                    >
-                      <Check size={15} />
-                      Validate YAML
-                    </button>
-                    <button
-                      className="text-button"
-                      onClick={() => download("factory.yaml", yaml)}
-                    >
-                      Download
-                    </button>
-                  </div>
-                  {validation && (
-                    <p className="validation" role="status">
-                      {validation}
-                    </p>
-                  )}
-                </section>
-                <div className="factory-right">
-                  <section className="panel">
-                    <div className="section-title">
-                      <h2>Workflow stages</h2>
-                      <span className="muted">
-                        {factory?.stages.length ?? 0} stages
-                      </span>
-                    </div>
-                    <div className="stage-list">
-                      {factory?.stages.map((s, i) => (
-                        <button
-                          key={s.id}
-                          className={`stage ${stageIndex === i ? "selected" : ""}`}
-                          onClick={() => setStageIndex(i)}
-                        >
-                          <span className="stage-number">{i + 1}</span>
-                          <span>
-                            <strong>{s.name}</strong>
-                            <small>{s.owner}</small>
-                          </span>
-                          <ChevronRight size={16} />
-                        </button>
-                      ))}
-                    </div>
-                    {factory?.stages[stageIndex] && (
-                      <div className="stage-detail">
-                        <span className="eyebrow">STAGE INSTRUCTION</span>
-                        <p>{factory.stages[stageIndex].instruction}</p>
-                        <div className="tags">
-                          {factory.stages[stageIndex].checks.map((c) => (
-                            <Badge key={c}>{c}</Badge>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </section>
-                  <section className="fence-card">
-                    <ShieldCheck size={25} />
-                    <h2>Execution limits</h2>
-                    <p>
-                      The host must enforce these scope and evidence limits.
-                    </p>
-                    {factory && (
-                      <dl>
-                        <div>
-                          <dt>Repository scope</dt>
-                          <dd>{factory.fence.repositories.join(", ")}</dd>
-                        </div>
-                        <div>
-                          <dt>Allowed paths</dt>
-                          <dd>
-                            {factory.fence.allowedPathPrefixes.join(", ")}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Change budget</dt>
-                          <dd>
-                            {factory.fence.maxFiles} files ·{" "}
-                            {factory.fence.maxAttempts} attempts
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Evidence freshness</dt>
-                          <dd>
-                            {factory.fence.maxEvidenceAgeHours} hours · exact
-                            revision
-                          </dd>
-                        </div>
-                      </dl>
-                    )}
-                  </section>
+              {factory ? (
+                <FactoryUnderstanding factory={factory} />
+              ) : (
+                <p role="alert">
+                  No valid factory configuration is available. Open the YAML
+                  editor to correct it.
+                </p>
+              )}
+              <details
+                className="panel editor-panel u-yaml-editor"
+                open={yamlOpen || !factory}
+                onToggle={(event) => setYamlOpen(event.currentTarget.open)}
+              >
+                <summary>Edit factory YAML</summary>
+                <div className="section-title">
+                  <h2>
+                    <FileJson size={18} />
+                    factory.yaml
+                  </h2>
+                  <Badge>{factory?.status ?? "Invalid"}</Badge>
                 </div>
-              </div>
-              {factory && (
-                <GuardrailReviewPanel
-                  factory={factory}
-                  evaluation={evaluation ?? undefined}
-                  candidate={selected}
+                <label className="sr-only" htmlFor="yaml-editor">
+                  Factory YAML
+                </label>
+                <textarea
+                  id="yaml-editor"
+                  className="yaml-editor"
+                  spellCheck={false}
+                  value={yaml}
+                  onChange={(e) => {
+                    setYaml(e.target.value);
+                    setEvaluation(null);
+                    setValidation("");
+                  }}
                 />
+                <div className="panel-footer">
+                  <button
+                    className="button secondary small"
+                    onClick={() => {
+                      try {
+                        parseFactory(yaml);
+                        setValidation(
+                          "Valid schema. Qualification and evidence are separate checks.",
+                        );
+                        setError("");
+                      } catch (e) {
+                        setValidation("");
+                        setError(String(e));
+                      }
+                    }}
+                  >
+                    <Check size={15} />
+                    Validate YAML
+                  </button>
+                  <button
+                    className="text-button"
+                    onClick={() => download("factory.yaml", yaml)}
+                  >
+                    Download
+                  </button>
+                </div>
+                {validation && (
+                  <p className="validation" role="status">
+                    {validation}
+                  </p>
+                )}
+              </details>
+              {factory && (
+                <div id="factory-guardrails">
+                  <GuardrailReviewPanel
+                    factory={factory}
+                    evaluation={evaluation ?? undefined}
+                    candidate={selected}
+                  />
+                </div>
               )}
               <section className="panel simulator">
                 <div className="section-title">
@@ -909,14 +758,18 @@ function App() {
                   Export observations
                 </button>
               </div>
-              <div className="source-grid">
+              <div
+                className="u-source-filters"
+                role="group"
+                aria-label="Filter observations by source"
+              >
                 {["github", "jira", "figma", "glean", "repository"].map((s) => (
                   <button
                     key={s}
-                    className={`source-card ${source === s ? "selected" : ""}`}
+                    className={source === s ? "selected" : ""}
+                    aria-pressed={source === s}
                     onClick={() => setSource(source === s ? "all" : s)}
                   >
-                    <span className="source-letter">{s[0].toUpperCase()}</span>
                     <strong>
                       {s === "glean"
                         ? "Glean / SharePoint"
@@ -930,8 +783,7 @@ function App() {
                     </strong>
                     <small>
                       {corpus.records.filter((r) => r.source === s).length}{" "}
-                      observations ·{" "}
-                      {corpus.mode === "demo" ? "example" : "imported"}
+                      records
                     </small>
                   </button>
                 ))}
@@ -1010,6 +862,16 @@ function App() {
                       </div>
                       <h2>{record.title}</h2>
                       <blockquote>{record.excerpt}</blockquote>
+                      <EvidenceUnderstanding
+                        corpus={corpus}
+                        record={record}
+                        candidates={candidates}
+                        onEvidence={showEvidence}
+                        onCandidate={(candidate) => {
+                          setSelectedId(candidate.id);
+                          setTab("discover");
+                        }}
+                      />
                       <dl>
                         {[
                           ["Source", record.locator],
@@ -1025,20 +887,6 @@ function App() {
                           </div>
                         ))}
                       </dl>
-                      {record.contradicts.length > 0 && (
-                        <div className="alert">
-                          Contradicts:{" "}
-                          {record.contradicts.map((id) => (
-                            <button
-                              key={id}
-                              className="text-button"
-                              onClick={() => showEvidence(id)}
-                            >
-                              {id}
-                            </button>
-                          ))}
-                        </div>
-                      )}
                       <p className="limitation">
                         Authority is a source annotation. Confirm the actual
                         decision owner before using it as policy.
@@ -1075,19 +923,7 @@ function App() {
                   Export proposals
                 </button>
               </div>
-              <div className="gardener-intro">
-                <Leaf size={36} />
-                <div>
-                  <h2>Proposal review requirements</h2>
-                  <p>
-                    The gardener groups recorded corrections by failure
-                    category. Each proposed rule requires test cases, historical
-                    replay, and owner review before adoption.
-                  </p>
-                </div>
-                <Badge tone="teal">Proposals only</Badge>
-              </div>
-              <div className="proposal-grid">
+              <div className="u-proposals">
                 {proposals.map((p) => (
                   <section className="panel proposal" key={p.id}>
                     <div className="section-title">
@@ -1097,22 +933,20 @@ function App() {
                       <Leaf size={19} />
                     </div>
                     <h2>{p.title}</h2>
-                    <p className="muted">{p.recommendation}</p>
+                    <ProposalUnderstanding
+                      corpus={corpus}
+                      ids={p.evidenceRefs}
+                      onEvidence={showEvidence}
+                    />
                     <h3>Required validation</h3>
                     <ol>
                       {p.qualification.map((q) => (
                         <li key={q}>{q}</li>
                       ))}
                     </ol>
-                    <div className="panel-footer">
-                      <span className="muted">Status: proposed</span>
-                      <button
-                        className="text-button"
-                        onClick={() => showEvidence(p.evidenceRefs[0])}
-                      >
-                        Inspect evidence <ArrowRight size={15} />
-                      </button>
-                    </div>
+                    <p className="muted">
+                      Status: proposed. No policy change has been applied.
+                    </p>
                   </section>
                 ))}
                 {!proposals.length && (
@@ -1145,7 +979,53 @@ function App() {
                 </div>
                 <BookOpen size={42} />
               </div>
-              <div className="guide-grid">
+              <section
+                className="understanding u-task-guide"
+                aria-label="Task guide"
+              >
+                <h2>Start with the decision you need to make</h2>
+                {[
+                  [
+                    "discover",
+                    "Is this process repeatable?",
+                    "Compare distinct work items, inspect conflicting evidence, and confirm inferred handoffs with the teams involved.",
+                  ],
+                  [
+                    "factory",
+                    "Is this factory ready to use?",
+                    "Review stage responsibilities and guardrail rationale. Resolve missing justification before qualification.",
+                  ],
+                  [
+                    "evidence",
+                    "What supports this conclusion?",
+                    "Open the source excerpt, follow explicit contradictions, and inspect the history of the same work item.",
+                  ],
+                  [
+                    "gardener",
+                    "Should this rule change?",
+                    "Read the reported failures, define a proposed check, and require negative cases and historical replay before adoption.",
+                  ],
+                ].map(([target, question, instruction]) => (
+                  <div key={target}>
+                    <button
+                      className="text-button"
+                      onClick={() => setTab(target as Tab)}
+                    >
+                      {question}
+                    </button>
+                    <p>{instruction}</p>
+                  </div>
+                ))}
+                <div>
+                  <a href="/pilot.html">Can this change proceed?</a>
+                  <p>
+                    Inspect the selected attempt's blocking decision,
+                    verification results, and required next action. Follow the
+                    event log to reconstruct execution.
+                  </p>
+                </div>
+              </section>
+              <div className="u-glossary">
                 {[
                   [
                     "Discovery",
@@ -1172,10 +1052,10 @@ function App() {
                     "The CLI, JSON contracts, YAML factory, and skill are portable. MCP is an optional interface. Each host must supply a sandbox, trustworthy evidence, and permission enforcement.",
                   ],
                 ].map(([title, body]) => (
-                  <section key={title} className="panel guide-card">
-                    <h2>{title}</h2>
+                  <details key={title}>
+                    <summary>{title}</summary>
                     <p>{body}</p>
-                  </section>
+                  </details>
                 ))}
               </div>
               <section className="panel guide-checks">
@@ -1184,39 +1064,61 @@ function App() {
                   Select checks for specific failure modes. Document coverage
                   and known gaps for each method.
                 </p>
-                <div className="verification-grid">
-                  {[
-                    [
-                      "Architecture + types",
-                      "Detect disallowed dependencies and type violations.",
-                    ],
-                    [
-                      "Unit + property tests",
-                      "Check concrete examples and invariants over generated inputs.",
-                    ],
-                    [
-                      "Contracts + integration",
-                      "Verify the boundaries between repositories and real dependencies.",
-                    ],
-                    [
-                      "Journey + accessibility",
-                      "Exercise user outcomes, keyboard paths, errors, and persistence.",
-                    ],
-                    [
-                      "Mutation + adversarial",
-                      "Check that verification detects deliberately broken behavior.",
-                    ],
-                    [
-                      "Formal + human review",
-                      "Model critical state transitions, then validate the model and product intent.",
-                    ],
-                  ].map(([name, body]) => (
-                    <div key={name}>
-                      <CheckCheck size={18} />
-                      <h3>{name}</h3>
-                      <p>{body}</p>
-                    </div>
-                  ))}
+                <div
+                  className="understanding u-table-scroll"
+                  role="region"
+                  aria-label="Verification methods table"
+                  tabIndex={0}
+                >
+                  <table className="u-table">
+                    <thead>
+                      <tr>
+                        <th>Method</th>
+                        <th>What it helps establish</th>
+                        <th>What still needs review</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        [
+                          "Architecture and types",
+                          "Disallowed dependencies and type violations can be detected before execution.",
+                          "Runtime behavior and unmodeled dependencies remain outside these checks.",
+                        ],
+                        [
+                          "Unit and property tests",
+                          "Concrete examples and generated inputs exercise specified behavior and invariants.",
+                          "The assertions and input generators may omit important requirements or edge cases.",
+                        ],
+                        [
+                          "Contracts and integration",
+                          "Components meet shared interface expectations and work together in the tested setup.",
+                          "Untested consumers, substituted dependencies, and production configuration can differ.",
+                        ],
+                        [
+                          "User journeys and accessibility",
+                          "Representative tasks and accessibility rules work through the application.",
+                          "Automated checks do not cover every assistive technology or user need.",
+                        ],
+                        [
+                          "Mutation and adversarial tests",
+                          "Verification detects selected deliberate faults and hostile inputs.",
+                          "Surviving faults need investigation; detected faults do not establish complete coverage.",
+                        ],
+                        [
+                          "Formal checks and owner review",
+                          "Explicit invariants hold under stated assumptions; an owner assesses intent and residual risk.",
+                          "The model can omit real behavior, and review still needs authenticated authority and source evidence.",
+                        ],
+                      ].map(([method, establishes, limit]) => (
+                        <tr key={method}>
+                          <th scope="row">{method}</th>
+                          <td>{establishes}</td>
+                          <td>{limit}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </section>
               <section className="panel">
